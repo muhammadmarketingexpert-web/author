@@ -2,1140 +2,907 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061f19">
-
-<title>AuthorVeyra | Publishing Strategy & Author Growth</title>
-
-<meta name="description" content="AuthorVeyra helps authors understand their publishing challenges, strengthen book positioning and discover strategic opportunities for growth.">
-
-<link rel="icon" href="authorveyra-logo.png">
-<link rel="stylesheet" href="styles.css">
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
-
-:root {
-  --green: #061f19;
-  --green-light: #103c2e;
-  --gold: #d4b16a;
-  --gold-light: #f0d99f;
-  --cream: #f7f5ef;
-  --text: #172820;
-  --muted: #a9b6ac;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  overflow-x: hidden;
-}
-
-a { text-decoration: none; }
-
-button, a { -webkit-tap-highlight-color: transparent; }
-
-.container {
-  width: min(1200px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-.site-nav {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 20;
-  border-bottom: 1px solid rgba(212,177,106,.18);
-}
-
-.nav-inner {
-  min-height: 94px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 25px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: white;
-}
-
-.brand img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
-.brand-name {
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  letter-spacing: 1px;
-}
-
-.brand-name small {
-  display: block;
-  color: var(--gold);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 9px;
-  letter-spacing: 4px;
-  margin-top: 3px;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-}
-
-.nav-links a {
-  color: #e1e7df;
-  font-size: 12px;
-  transition: .3s;
-}
-
-.nav-links a:hover { color: var(--gold-light); }
-
-.nav-cta {
-  color: var(--green) !important;
-  background: var(--gold);
-  padding: 14px 20px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  font-size: 10px !important;
-}
-
-.menu-button {
-  display: none;
-  color: white;
-  background: transparent;
-  border: 1px solid #ffffff44;
-  padding: 9px 13px;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-/* ANIMATED HERO */
-
-.hero {
-  position: relative;
-  min-height: 790px;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 70% 40%, #174c38 0%, transparent 44%),
-    linear-gradient(120deg, #041b15, #092e23 60%, #041b15);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-#goldMotion {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.hero-light {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  border-radius: 50%;
-  background: rgba(207,165,82,.09);
-  filter: blur(100px);
-  pointer-events: none;
-  animation: lightDrift 12s ease-in-out infinite alternate;
-}
-
-.light-one { top: 8%; right: 5%; }
-.light-two {
-  bottom: -25%;
-  left: 12%;
-  animation-delay: -5s;
-}
-
-@keyframes lightDrift {
-  0% { transform: translate(0,0) scale(.8); }
-  50% { transform: translate(-80px,50px) scale(1.25); }
-  100% { transform: translate(60px,-40px) scale(.95); }
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 2;
-  padding: 165px 0 120px;
-  max-width: 850px;
-}
-
-.hero-label {
-  color: var(--gold-light);
-  letter-spacing: 4px;
-  font-size: 10px;
-  font-weight: 600;
-  margin-bottom: 27px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  animation: enterUp 1s both;
-}
-
-.hero-label:before {
-  content: "";
-  width: 35px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.hero h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(43px, 6.4vw, 78px);
-  line-height: 1.12;
-  color: #fff;
-  font-weight: 500;
-  letter-spacing: -2px;
-  animation: enterUp 1.1s .15s both;
-}
-
-.hero h1 span {
-  color: var(--gold-light);
-  font-style: italic;
-}
-
-.hero-description {
-  max-width: 610px;
-  color: #c4d1c8;
-  font-size: 16px;
-  line-height: 1.9;
-  margin-top: 27px;
-  animation: enterUp 1.1s .3s both;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  flex-wrap: wrap;
-  margin-top: 38px;
-  animation: enterUp 1.1s .45s both;
-}
-
-.button-gold {
-  display: inline-block;
-  background: var(--gold);
-  color: #08251b;
-  padding: 17px 26px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  transition: .3s;
-}
-
-.button-gold:hover {
-  background: var(--gold-light);
-  transform: translateY(-3px);
-}
-
-.text-link {
-  color: #e5e9df;
-  font-size: 12px;
-  border-bottom: 1px solid var(--gold);
-  padding-bottom: 6px;
-}
-
-.hero-bottom {
-  position: absolute;
-  bottom: 32px;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  display: flex;
-  justify-content: space-between;
-  color: #aebcb0;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-}
-
-.hero-bottom span { color: var(--gold); }
-
-@keyframes enterUp {
-  from { opacity: 0; transform: translateY(35px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* GENERAL SECTIONS */
-
-section.content-section {
-  padding: 105px 0;
-}
-
-.section-label {
-  color: #a27f3d;
-  letter-spacing: 3px;
-  font-size: 10px;
-  font-weight: 700;
-  margin-bottom: 20px;
-}
-
-.section-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(34px, 4.5vw, 52px);
-  font-weight: 500;
-  line-height: 1.2;
-  color: #123629;
-}
-
-.section-description {
-  color: #68766e;
-  line-height: 1.9;
-  font-size: 14px;
-  max-width: 680px;
-  margin-top: 19px;
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 90px;
-  align-items: center;
-}
-
-.intro-visual {
-  min-height: 350px;
-  background: linear-gradient(145deg,#0a3025,#174b38);
-  padding: 45px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  position: relative;
-  overflow: hidden;
-}
-
-.intro-visual:before,
-.intro-visual:after {
-  content: "";
-  position: absolute;
-  border: 1px solid #d4b16a55;
-  border-radius: 50%;
-  width: 310px;
-  height: 310px;
-  top: -100px;
-  right: -80px;
-}
-
-.intro-visual:after {
-  width: 420px;
-  height: 420px;
-  top: -155px;
-  right: -135px;
-}
-
-.intro-visual h3 {
-  position: relative;
-  z-index: 2;
-  color: white;
-  font: 500 32px/1.4 'Playfair Display',serif;
-}
-
-.intro-visual p {
-  position: relative;
-  z-index: 2;
-  color: #d0c49e;
-  margin-top: 17px;
-  font-size: 12px;
-}
-
-/* CHALLENGES */
-
-.challenges { background: #fff; }
-
-.section-top {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.section-top .section-description {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.challenge-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
-}
-
-.challenge-card {
-  padding: 35px 29px;
-  border: 1px solid #e8e4d9;
-  background: #fff;
-  transition: .35s;
-}
-
-.challenge-card:hover {
-  transform: translateY(-8px);
-  border-color: var(--gold);
-  box-shadow: 0 20px 45px #102d2010;
-}
-
-.card-number {
-  color: #b18e4b;
-  font-family: 'Playfair Display',serif;
-  font-size: 29px;
-  margin-bottom: 27px;
-}
-
-.challenge-card h3 {
-  font: 500 22px 'Playfair Display',serif;
-  color: #123629;
-  margin-bottom: 15px;
-}
-
-.challenge-card p {
-  color: #6e7972;
-  font-size: 13px;
-  line-height: 1.85;
-}
-
-/* APPROACH */
-
-.approach {
-  background: #f0efe8;
-}
-
-.approach-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 35px;
-  margin-top: 55px;
-}
-
-.approach-item {
-  border-top: 1px solid #cbb67e;
-  padding-top: 24px;
-}
-
-.approach-item .step {
-  color: #a27f3d;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.approach-item h3 {
-  font: 500 25px 'Playfair Display',serif;
-  color: #15392c;
-  margin: 20px 0 14px;
-}
-
-.approach-item p {
-  font-size: 13px;
-  line-height: 1.9;
-  color: #68766e;
-}
-
-/* POSITIONING */
-
-.positioning {
-  background: #08271f;
-  color: white;
-  text-align: center;
-}
-
-.positioning .section-heading { color: white; }
-.positioning .section-description {
-  color: #bdc9c0;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.position-points {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  margin-top: 38px;
-}
-
-.position-points span {
-  border: 1px solid #d4b16a55;
-  padding: 14px 19px;
-  color: #e7d6ac;
-  font-size: 11px;
-  letter-spacing: .5px;
-}
-
-/* FINAL CTA */
-
-.final-cta {
-  padding: 105px 20px;
-  background: #f8f6ef;
-  text-align: center;
-}
-
-.final-cta .section-heading {
-  max-width: 760px;
-  margin: auto;
-}
-
-.final-cta .section-description {
-  margin: 20px auto 32px;
-}
-
-footer {
-  background: #041b15;
-  padding: 65px 0 27px;
-  color: #b5c1b7;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  gap: 45px;
-  flex-wrap: wrap;
-}
-
-.footer-brand img {
-  width: 65px;
-  height: 65px;
-  object-fit: contain;
-}
-
-.footer-brand h3 {
-  color: white;
-  font: 500 23px 'Playfair Display',serif;
-  margin: 12px 0;
-}
-
-.footer-brand p {
-  max-width: 300px;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.footer-links h4 {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 20px;
-}
-
-.footer-links a {
-  display: block;
-  color: #c0c9c1;
-  font-size: 12px;
-  margin-bottom: 13px;
-}
-
-.footer-links a:hover { color: var(--gold); }
-
-.footer-bottom {
-  border-top: 1px solid #ffffff20;
-  margin-top: 50px;
-  padding-top: 22px;
-  font-size: 10px;
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:900px) {
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 94px;
-    left: 0;
-    width: 100%;
-    padding: 25px;
-    background: #06251c;
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .nav-links.open { display: flex; }
-  .menu-button { display: block; }
-  .intro-grid { grid-template-columns: 1fr; gap: 40px; }
-}
-
-@media(max-width:650px) {
-  .hero { min-height: 750px; }
-  .hero-inner { padding-top: 150px; }
-  .hero h1 { letter-spacing: -1px; }
-  .hero-description { font-size: 14px; }
-  .hero-bottom { font-size: 8px; }
-  section.content-section { padding: 75px 0; }
-  .challenge-grid,.approach-grid { grid-template-columns: 1fr; }
-  .intro-visual { min-height: 290px; }
-  .footer-inner { flex-direction: column; }
-  .brand-name { font-size: 20px; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
-  }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b16">
+  <meta name="description" content="AuthorVeyra helps authors bring clarity to their book positioning, author presence, and publishing direction through thoughtful, research-led strategy.">
+  <title>AuthorVeyra | Book &amp; Author Strategy</title>
+
+  <link rel="icon" href="authorveyra-logo.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --green: #071b16;
+      --green-light: #10372b;
+      --gold: #d8b66a;
+      --gold-light: #f3dfaa;
+      --ivory: #f8f5ed;
+      --muted: #b8c3bc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--green);
+      color: var(--ivory);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 7%;
+      border-bottom: 1px solid rgba(216, 182, 106, .15);
+      background: rgba(7, 27, 22, .96);
+    }
+
+    .brand img {
+      width: 165px;
+      max-height: 65px;
+      object-fit: contain;
+    }
+
+    .navigation {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      color: #e2e7e1;
+    }
+
+    .navigation a {
+      transition: color .3s ease;
+    }
+
+    .navigation a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      padding: 12px 19px;
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 740px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 100px 9%;
+      background:
+        radial-gradient(ellipse at 75% 45%, rgba(30, 79, 58, .5), transparent 55%),
+        linear-gradient(120deg, #071b16 30%, #0c2a20 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(46px, 6vw, 78px);
+      line-height: 1.08;
+      font-weight: 400;
+      margin: 0 0 28px;
+      max-width: 760px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+      font-style: italic;
+    }
+
+    .hero-description {
+      color: #c6d0c8;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.9;
+      max-width: 570px;
+      margin-bottom: 38px;
+    }
+
+    .primary-button {
+      display: inline-block;
+      padding: 16px 27px;
+      background: var(--gold);
+      color: #10251b;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+      font-weight: bold;
+      transition: .3s ease;
+    }
+
+    .primary-button:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    .secondary-link {
+      display: inline-block;
+      margin-left: 25px;
+      color: #e5e8e3;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+    }
+
+    /* AUTHORVEYRA JOURNEY ANIMATION */
+
+    .journey-visual {
+      position: absolute;
+      right: 3%;
+      top: 50%;
+      width: 52%;
+      max-width: 760px;
+      transform: translateY(-50%);
+      opacity: .95;
+      pointer-events: none;
+    }
+
+    .journey-svg {
+      width: 100%;
+      overflow: visible;
+    }
+
+    .journey-route {
+      fill: none;
+      stroke: rgba(216, 182, 106, .22);
+      stroke-width: 1.5;
+      stroke-dasharray: 5 12;
+    }
+
+    .journey-glow {
+      fill: none;
+      stroke: url(#goldPath);
+      stroke-width: 2;
+      stroke-dasharray: 10 15;
+      filter: url(#glow);
+      animation: routeFlow 8s linear infinite;
+    }
+
+    .travelling-light {
+      filter: url(#glow);
+      offset-path: path("M 90 360 C 220 120, 340 540, 490 270 S 690 150, 850 220");
+      animation: travel 9s linear infinite;
+    }
+
+    .light-core {
+      fill: #fff2c4;
+    }
+
+    .light-halo {
+      fill: rgba(243, 223, 170, .2);
+    }
+
+    .milestone {
+      fill: #d8b66a;
+      filter: url(#glow);
+      animation: milestonePulse 3s ease-in-out infinite;
+    }
+
+    .milestone:nth-of-type(2) {
+      animation-delay: .8s;
+    }
+
+    .milestone:nth-of-type(3) {
+      animation-delay: 1.6s;
+    }
+
+    .book-line {
+      fill: none;
+      stroke: rgba(243, 223, 170, .65);
+      stroke-width: 1.5;
+    }
+
+    .destination-ring {
+      fill: none;
+      stroke: rgba(216, 182, 106, .5);
+      stroke-width: 1;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: destinationPulse 3.5s ease-out infinite;
+    }
+
+    .destination-core {
+      fill: #e8c978;
+      filter: url(#glow);
+    }
+
+    @keyframes routeFlow {
+      to {
+        stroke-dashoffset: -200;
+      }
+    }
+
+    @keyframes travel {
+      0% {
+        offset-distance: 0%;
+        opacity: 0;
+      }
+      5% {
+        opacity: 1;
+      }
+      92% {
+        opacity: 1;
+      }
+      100% {
+        offset-distance: 100%;
+        opacity: 0;
+      }
+    }
+
+    @keyframes milestonePulse {
+      0%, 100% {
+        opacity: .4;
+        transform: scale(.8);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.35);
+      }
+    }
+
+    @keyframes destinationPulse {
+      0% {
+        transform: scale(.7);
+        opacity: .8;
+      }
+      100% {
+        transform: scale(2.3);
+        opacity: 0;
+      }
+    }
+
+    .section {
+      padding: 110px 9%;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 55px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(35px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    .section-heading p {
+      color: #b8c3bc;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .intro-section {
+      background: #f8f5ed;
+      color: #14291f;
+    }
+
+    .intro-section .section-heading p {
+      color: #58665e;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .intro-card {
+      padding: 34px 28px;
+      border: 1px solid rgba(16, 55, 43, .15);
+      background: rgba(255, 255, 255, .45);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .intro-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .07);
+    }
+
+    .card-number {
+      color: #a98848;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .intro-card h3 {
+      font-size: 25px;
+      font-weight: 400;
+      margin: 24px 0 14px;
+    }
+
+    .intro-card p {
+      color: #5c685f;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .approach-section {
+      background: #0b241b;
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .approach-copy h2 {
+      font-size: clamp(36px, 4vw, 54px);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .approach-copy p {
+      color: #bdc9c0;
+      font-family: Arial, sans-serif;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .steps {
+      border-left: 1px solid rgba(216, 182, 106, .4);
+      padding-left: 32px;
+    }
+
+    .step {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      left: -39px;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      box-shadow: 0 0 15px rgba(216, 182, 106, .6);
+    }
+
+    .step h3 {
+      font-size: 22px;
+      font-weight: 400;
+      margin: 0 0 10px;
+    }
+
+    .step p {
+      color: #b8c3bc;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .standards-section {
+      text-align: center;
+      background: #f8f5ed;
+      color: #14291f;
+    }
+
+    .standards-section h2 {
+      font-size: clamp(36px, 4vw, 53px);
+      font-weight: 400;
+    }
+
+    .standards-section > p {
+      max-width: 650px;
+      margin: 20px auto 45px;
+      color: #5c685f;
+      font-family: Arial, sans-serif;
+      line-height: 1.9;
+    }
+
+    .standards-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .standards-list span {
+      border: 1px solid rgba(16, 55, 43, .2);
+      padding: 14px 22px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .final-cta {
+      text-align: center;
+      padding: 115px 9%;
+      background:
+        radial-gradient(ellipse at center, rgba(35, 84, 60, .55), transparent 65%),
+        #071b16;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      max-width: 800px;
+      margin: 20px auto;
+      line-height: 1.2;
+    }
+
+    .final-cta p {
+      color: #bdc9c0;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+      max-width: 600px;
+      margin: 0 auto 35px;
+    }
+
+    footer {
+      padding: 35px 8%;
+      border-top: 1px solid rgba(216, 182, 106, .18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #aebbb2;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .journey-visual {
+        width: 65%;
+        right: -15%;
+        opacity: .35;
+      }
+
+      .hero-content {
+        max-width: 650px;
+      }
+
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .site-header {
+        padding: 16px 6%;
+        flex-wrap: wrap;
+      }
+
+      .brand img {
+        width: 135px;
+      }
+
+      .navigation {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px 20px;
+        padding-top: 15px;
+        font-size: 11px;
+      }
+
+      .nav-cta {
+        padding: 9px 12px;
+      }
+
+      .hero {
+        min-height: 680px;
+        padding: 90px 7%;
+      }
+
+      .journey-visual {
+        width: 110%;
+        right: -38%;
+        top: 65%;
+        opacity: .22;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+      }
+
+      .hero-description {
+        font-size: 14px;
+      }
+
+      .secondary-link {
+        display: block;
+        margin: 22px 0 0;
+      }
+
+      .section {
+        padding: 80px 7%;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-
-<nav class="site-nav">
-  <div class="container nav-inner">
-
-    <a href="index.html" class="brand">
+  <header class="site-header">
+    <a href="index.html" class="brand" aria-label="AuthorVeyra home">
       <img src="authorveyra-logo.png" alt="AuthorVeyra">
-      <div class="brand-name">
-        AuthorVeyra
-        <small>AUTHOR STRATEGY</small>
-      </div>
     </a>
 
-    <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
-
-    <div class="nav-links" id="navLinks">
+    <nav class="navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="challenges.html">Challenges</a>
       <a href="approach.html">Our Approach</a>
       <a href="publishing-support.html">Publishing Support</a>
-      <a href="contact.html" class="nav-cta">LET'S TALK</a>
-    </div>
+      <a href="contact.html" class="nav-cta">Start a Conversation</a>
+    </nav>
+  </header>
 
-  </div>
-</nav>
+  <main>
 
-<!-- HERO WITH CONTINUOUS ANIMATION -->
+    <section class="hero">
 
-<header class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Independent thinking. Author-centred strategy.</div>
 
-  <canvas id="goldMotion" aria-hidden="true"></canvas>
+        <h1>
+          Bring your book’s
+          <span>next chapter</span>
+          into focus.
+        </h1>
 
-  <div class="hero-light light-one"></div>
-  <div class="hero-light light-two"></div>
+        <p class="hero-description">
+          Every book has a story. Every author has an ambition.
+          But turning that ambition into meaningful progress takes
+          more than simply doing more. It takes understanding,
+          direction, and a strategy built around what your book
+          actually needs.
+        </p>
 
-  <div class="container">
-    <div class="hero-inner">
+        <a href="contact.html" class="primary-button">
+          DISCUSS YOUR BOOK
+        </a>
 
-      <div class="hero-label">
-        STRATEGY FOR AUTHORS. DIRECTION FOR GROWTH.
+        <a href="approach.html" class="secondary-link">
+          Discover our approach →
+        </a>
       </div>
 
-      <h1>
-        Your Book Deserves
-        <span>More Than</span>
-        to Simply Exist.
-      </h1>
+      <!-- Animated visual representing the AuthorVeyra journey -->
 
-      <p class="hero-description">
-        Every book has a story. Every author has an ambition.
-        But turning that ambition into meaningful progress
-        requires understanding what is missing, what is possible
-        and which decisions deserve attention.
-        That's where AuthorVeyra begins.
+      <div class="journey-visual" aria-hidden="true">
+        <svg class="journey-svg" viewBox="0 0 950 560">
+
+          <defs>
+            <linearGradient id="goldPath" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9f8145"/>
+              <stop offset="50%" stop-color="#f3dfaa"/>
+              <stop offset="100%" stop-color="#c69d4e"/>
+            </linearGradient>
+
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Background route -->
+          <path
+            class="journey-route"
+            d="M90 360 C220 120 340 540 490 270 S690 150 850 220"
+          />
+
+          <!-- Flowing golden route -->
+          <path
+            class="journey-glow"
+            d="M90 360 C220 120 340 540 490 270 S690 150 850 220"
+          />
+
+          <!-- Open book symbol: the beginning -->
+          <g transform="translate(35 330)">
+            <path class="book-line"
+              d="M0 5 Q28 -8 55 5 L55 65 Q28 52 0 65 Z"/>
+            <path class="book-line"
+              d="M55 5 Q82 -8 110 5 L110 65 Q82 52 55 65 Z"/>
+            <path class="book-line"
+              d="M55 5 L55 65"/>
+            <path class="book-line"
+              d="M12 19 Q30 14 43 20 M12 30 Q30 25 43 31
+                 M68 20 Q84 14 98 19 M68 31 Q84 25 98 30"/>
+          </g>
+
+          <!-- Strategic milestones -->
+          <circle class="milestone" cx="285" cy="275" r="5"/>
+          <circle class="milestone" cx="490" cy="270" r="5"/>
+          <circle class="milestone" cx="680" cy="205" r="5"/>
+
+          <!-- Destination -->
+          <g transform="translate(850 220)">
+            <circle class="destination-ring" r="15"/>
+            <circle class="destination-ring" r="15" style="animation-delay:1s"/>
+            <circle class="destination-core" r="6"/>
+          </g>
+
+          <!-- Travelling light -->
+          <g class="travelling-light">
+            <circle class="light-halo" r="17"/>
+            <circle class="light-core" r="5"/>
+          </g>
+
+        </svg>
+      </div>
+
+    </section>
+
+    <section class="section intro-section">
+      <div class="section-heading reveal">
+        <div class="eyebrow">A different way forward</div>
+        <h2>Your book deserves a strategy that begins with understanding.</h2>
+        <p>
+          No two authors share exactly the same goals, challenges,
+          or opportunities. That is why we do not begin with a
+          predetermined package. We begin by examining what is
+          happening and what needs to change.
+        </p>
+      </div>
+
+      <div class="intro-grid">
+
+        <article class="intro-card reveal">
+          <div class="card-number">01 / INVESTIGATE</div>
+          <h3>Understand the book</h3>
+          <p>
+            We examine how your book is positioned, how it is
+            presented to readers, and where important opportunities
+            or obstacles may exist.
+          </p>
+        </article>
+
+        <article class="intro-card reveal">
+          <div class="card-number">02 / IDENTIFY</div>
+          <h3>Recognise what is missing</h3>
+          <p>
+            We look beyond surface-level activity to identify the
+            gaps affecting your book's visibility, reader confidence,
+            positioning, and wider author presence.
+          </p>
+        </article>
+
+        <article class="intro-card reveal">
+          <div class="card-number">03 / DIRECT</div>
+          <h3>Build a clearer direction</h3>
+          <p>
+            We develop considered recommendations around your
+            objectives, helping you understand what deserves
+            attention and why.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section approach-section">
+      <div class="approach-grid">
+
+        <div class="approach-copy reveal">
+          <div class="eyebrow">Our approach</div>
+          <h2>Good decisions begin with asking better questions.</h2>
+          <p>
+            Before recommending a direction, we take time to
+            understand the author, the book, its current position,
+            and the outcome the author wants to achieve.
+          </p>
+          <p>
+            The result is not activity for activity's sake.
+            It is a clearer understanding of what matters,
+            what is possible, and what should happen next.
+          </p>
+          <a href="approach.html" class="primary-button">
+            EXPLORE OUR APPROACH
+          </a>
+        </div>
+
+        <div class="steps reveal">
+
+          <div class="step">
+            <h3>Understand</h3>
+            <p>
+              We listen to your goals and examine your book's
+              current situation.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>Investigate</h3>
+            <p>
+              We identify meaningful gaps, strengths, and
+              opportunities through careful assessment.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>Recommend</h3>
+            <p>
+              We establish a practical direction based on
+              findings rather than assumptions.
+            </p>
+          </div>
+
+          <div class="step">
+            <h3>Move forward</h3>
+            <p>
+              You gain a clearer basis for deciding what
+              deserves attention next.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section standards-section">
+      <div class="eyebrow">What guides our work</div>
+      <h2>Strategy with purpose. Communication with integrity.</h2>
+      <p>
+        We believe authors deserve thoughtful recommendations,
+        honest communication, and a clear understanding of the
+        decisions being made about their books and author careers.
       </p>
 
-      <div class="hero-actions">
-        <a href="contact.html" class="button-gold">
-          DISCUSS YOUR AUTHOR GOALS
-        </a>
-
-        <a href="approach.html" class="text-link">
-          Discover Our Approach →
-        </a>
+      <div class="standards-list">
+        <span>CLARITY</span>
+        <span>HONESTY</span>
+        <span>RESEARCH</span>
+        <span>AUTHOR-CENTRED THINKING</span>
+        <span>ACCOUNTABILITY</span>
       </div>
+    </section>
 
-    </div>
-  </div>
+    <section class="final-cta">
+      <div class="eyebrow">Your next chapter starts with a conversation</div>
 
-  <div class="container hero-bottom">
-    <div>Independent thinking. <span>Strategic direction.</span></div>
-    <div>Built around the author.</div>
-  </div>
+      <h2>Let's begin with what you want your book to achieve.</h2>
 
-</header>
+      <p>
+        Tell us about your book, your ambitions, and the challenge
+        you are trying to overcome. We will begin by understanding
+        your situation before discussing a possible direction.
+      </p>
 
-<!-- INTRODUCTION -->
+      <a href="contact.html" class="primary-button">
+        START A CONVERSATION
+      </a>
+    </section>
 
-<section class="content-section">
-  <div class="container intro-grid">
+  </main>
 
+  <footer>
     <div>
-      <div class="section-label">A DIFFERENT PERSPECTIVE</div>
-
-      <h2 class="section-heading">
-        The right strategy begins with understanding the real challenge.
-      </h2>
-
-      <p class="section-description">
-        Authors do not all face the same obstacles. One book may
-        struggle to reach its intended readership. Another may have
-        an unclear market position. An author's wider career may
-        need a more deliberate direction.
-      </p>
-
-      <p class="section-description">
-        AuthorVeyra looks beyond surface-level recommendations.
-        We seek to understand the book, the author, the audience
-        and the opportunities before deciding what should happen next.
-      </p>
-
-      <br>
-      <a href="about.html" class="text-link" style="color:#173b2d">
-        Learn About AuthorVeyra →
-      </a>
+      © <span id="current-year"></span> AuthorVeyra. All rights reserved.
     </div>
 
-    <div class="intro-visual">
-      <h3>Understand the challenge. Identify the opportunity. Choose the direction.</h3>
-      <p>THE AUTHORVEYRA APPROACH</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="refund-policy.html">Refund Policy</a>
     </div>
+  </footer>
 
-  </div>
-</section>
+  <script>
+    // Automatically update the copyright year
+    document.getElementById("current-year").textContent =
+      new Date().getFullYear();
 
-<!-- AUTHOR CHALLENGES -->
+    // Reveal sections smoothly as visitors scroll
+    const revealElements = document.querySelectorAll(".reveal");
 
-<section class="content-section challenges">
-  <div class="container">
-
-    <div class="section-top">
-      <div class="section-label">WHAT AUTHORS FACE</div>
-
-      <h2 class="section-heading">
-        Sometimes, the problem is not the book.
-        It's what surrounds it.
-      </h2>
-
-      <p class="section-description">
-        A worthwhile book can still face challenges that limit
-        its visibility, reader connection or commercial direction.
-        Understanding those challenges is the first step.
-      </p>
-    </div>
-
-    <div class="challenge-grid">
-
-      <article class="challenge-card">
-        <div class="card-number">01</div>
-        <h3>Limited Discoverability</h3>
-        <p>
-          The book exists, but the readers most likely to appreciate
-          it may not be finding it. Its visibility and discovery
-          pathways deserve closer examination.
-        </p>
-      </article>
-
-      <article class="challenge-card">
-        <div class="card-number">02</div>
-        <h3>Unclear Positioning</h3>
-        <p>
-          A book may have valuable content but an unclear market
-          identity, audience direction or reason for readers
-          to choose it.
-        </p>
-      </article>
-
-      <article class="challenge-card">
-        <div class="card-number">03</div>
-        <h3>Reader Connection</h3>
-        <p>
-          The presentation of a book may not communicate its value
-          effectively or give the intended readership enough
-          confidence to explore it.
-        </p>
-      </article>
-
-      <article class="challenge-card">
-        <div class="card-number">04</div>
-        <h3>Uncertain Growth Direction</h3>
-        <p>
-          Authors can have several possible paths ahead without
-          knowing which opportunities deserve their attention
-          and investment.
-        </p>
-      </article>
-
-      <article class="challenge-card">
-        <div class="card-number">05</div>
-        <h3>Underdeveloped Author Identity</h3>
-        <p>
-          An author's wider identity, credibility and relationship
-          with readers can need a clearer and more consistent
-          direction.
-        </p>
-      </article>
-
-      <article class="challenge-card">
-        <div class="card-number">06</div>
-        <h3>Missed Opportunities</h3>
-        <p>
-          A book, its wider catalogue and its audience may contain
-          opportunities that have not yet been properly investigated.
-        </p>
-      </article>
-
-    </div>
-
-    <div style="text-align:center;margin-top:45px">
-      <a href="challenges.html" class="text-link" style="color:#173b2d">
-        Explore Author Challenges →
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- OUR APPROACH -->
-
-<section class="content-section approach">
-  <div class="container">
-
-    <div class="section-label">HOW WE THINK</div>
-
-    <h2 class="section-heading">
-      Investigation before recommendation.
-    </h2>
-
-    <p class="section-description">
-      We believe meaningful publishing decisions should begin
-      with understanding, not assumptions. Our approach is built
-      around three connected stages.
-    </p>
-
-    <div class="approach-grid">
-
-      <article class="approach-item">
-        <div class="step">STAGE 01</div>
-        <h3>Understand</h3>
-        <p>
-          We consider the author's ambitions, the book's identity,
-          its existing presentation and the challenges that
-          need attention.
-        </p>
-      </article>
-
-      <article class="approach-item">
-        <div class="step">STAGE 02</div>
-        <h3>Investigate</h3>
-        <p>
-          We examine relevant positioning, readership, discoverability,
-          competitive context and possible areas of opportunity.
-        </p>
-      </article>
-
-      <article class="approach-item">
-        <div class="step">STAGE 03</div>
-        <h3>Strategize</h3>
-        <p>
-          We develop a considered direction based on what the
-          investigation reveals, with clear priorities and
-          practical next steps.
-        </p>
-      </article>
-
-    </div>
-
-    <div style="margin-top:45px">
-      <a href="approach.html" class="text-link" style="color:#173b2d">
-        Explore Our Approach →
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- WHY AUTHORVEYRA -->
-
-<section class="content-section positioning">
-  <div class="container">
-
-    <div class="section-label">THE AUTHORVEYRA DIFFERENCE</div>
-
-    <h2 class="section-heading">
-      Not assumptions. Not generic recommendations.
-      A considered direction.
-    </h2>
-
-    <p class="section-description">
-      Every author deserves to have their situation understood
-      before recommendations are made. We value thoughtful
-      investigation, clear communication, confidentiality
-      and strategies grounded in the realities of each project.
-    </p>
-
-    <div class="position-points">
-      <span>Research-led thinking</span>
-      <span>Author-centred strategy</span>
-      <span>Clear recommendations</span>
-      <span>Confidential discussions</span>
-    </div>
-
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-
-<section class="final-cta">
-  <div class="container">
-
-    <div class="section-label">YOUR NEXT CHAPTER</div>
-
-    <h2 class="section-heading">
-      Let's understand what's standing between your book and its next opportunity.
-    </h2>
-
-    <p class="section-description">
-      Tell us about your book, your ambitions and the challenge
-      you would most like to address. Every meaningful conversation
-      starts with understanding.
-    </p>
-
-    <a href="contact.html" class="button-gold">
-      START A CONVERSATION
-    </a>
-
-  </div>
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="container">
-
-    <div class="footer-inner">
-
-      <div class="footer-brand">
-        <img src="authorveyra-logo.png" alt="AuthorVeyra logo">
-        <h3>AuthorVeyra</h3>
-        <p>
-          A strategy-led publishing consultancy focused on
-          understanding author challenges and identifying
-          meaningful opportunities for growth.
-        </p>
-      </div>
-
-      <div class="footer-links">
-        <h4>EXPLORE</h4>
-        <a href="about.html">About Us</a>
-        <a href="challenges.html">Author Challenges</a>
-        <a href="approach.html">Our Approach</a>
-        <a href="publishing-support.html">Publishing Support</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>CONNECT</h4>
-        <a href="contact.html">Contact AuthorVeyra</a>
-        <a href="https://www.tiktok.com/@veyra9407" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://substack.com/@authorveyra" target="_blank" rel="noopener">Substack</a>
-        <a href="mailto:info@authorveyr.com">Email Us</a>
-      </div>
-
-      <div class="footer-links">
-        <h4>INFORMATION</h4>
-        <a href="terms.html">Terms & Conditions</a>
-        <a href="refund-policy.html">Refund Policy</a>
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> AuthorVeyra. All rights reserved.</span>
-      <span>Strategy. Understanding. Direction.</span>
-    </div>
-
-  </div>
-</footer>
-
-<!-- CONTINUOUS GOLD PARTICLE AND LIGHT-TRAIL ANIMATION -->
-
-<script>
-(() => {
-  const canvas = document.getElementById('goldMotion');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let width, height, particles = [], trails = [];
-  let animationFrame;
-
-  const particleCount = window.innerWidth < 600 ? 45 : 95;
-
-  function resize() {
-    const rect = canvas.getBoundingClientRect();
-    width = rect.width;
-    height = rect.height;
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    createParticles();
-    createTrails();
-  }
-
-  function createParticles() {
-    particles = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 2 + .4,
-        vx: (Math.random() - .5) * .65,
-        vy: (Math.random() - .5) * .55,
-        alpha: Math.random() * .7 + .2,
-        pulse: Math.random() * .025 + .005
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12
       });
-    }
-  }
 
-  function createTrails() {
-    trails = [];
-
-    for (let i = 0; i < 7; i++) {
-      trails.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        length: Math.random() * 100 + 50,
-        speed: Math.random() * 1.1 + .3,
-        angle: Math.random() * Math.PI * 2,
-        alpha: Math.random() * .28 + .08
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
       });
-    }
-  }
-
-  function drawParticle(p) {
-    const glow = ctx.createRadialGradient(
-      p.x, p.y, 0,
-      p.x, p.y, p.radius * 7
-    );
-
-    glow.addColorStop(0, `rgba(255,224,156,${p.alpha})`);
-    glow.addColorStop(1, 'rgba(212,177,106,0)');
-
-    ctx.beginPath();
-    ctx.fillStyle = glow;
-    ctx.arc(p.x, p.y, p.radius * 7, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.fillStyle = `rgba(255,230,180,${p.alpha})`;
-    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawTrail(t) {
-    const x2 = t.x - Math.cos(t.angle) * t.length;
-    const y2 = t.y - Math.sin(t.angle) * t.length;
-
-    const gradient = ctx.createLinearGradient(t.x, t.y, x2, y2);
-    gradient.addColorStop(0, `rgba(244,207,131,${t.alpha})`);
-    gradient.addColorStop(1, 'rgba(244,207,131,0)');
-
-    ctx.beginPath();
-    ctx.moveTo(t.x, t.y);
-    ctx.lineTo(x2, y2);
-    ctx.strokeStyle = gradient;
-    ctx.lineWidth = 1.3;
-    ctx.stroke();
-
-    t.x += Math.cos(t.angle) * t.speed;
-    t.y += Math.sin(t.angle) * t.speed;
-
-    if (t.x < -150 || t.x > width + 150 ||
-        t.y < -150 || t.y > height + 150) {
-      t.x = Math.random() * width;
-      t.y = Math.random() * height;
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    particles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-
-      p.alpha += p.pulse;
-      if (p.alpha > .9 || p.alpha < .15) p.pulse *= -1;
-
-      if (p.x < 0) p.x = width;
-      if (p.x > width) p.x = 0;
-      if (p.y < 0) p.y = height;
-      if (p.y > height) p.y = 0;
-
-      drawParticle(p);
-    });
-
-    trails.forEach(drawTrail);
-
-    animationFrame = requestAnimationFrame(animate);
-  }
-
-  function start() {
-    resize();
-
-    if (reducedMotion) {
-      particles.forEach(drawParticle);
-      trails.forEach(drawTrail);
     } else {
-      animate();
+      revealElements.forEach((element) => {
+        element.classList.add("visible");
+      });
     }
-  }
-
-  window.addEventListener('resize', resize);
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      cancelAnimationFrame(animationFrame);
-    } else if (!reducedMotion) {
-      animate();
-    }
-  });
-
-  start();
-})();
-</script>
-
-<!-- NAVIGATION AND CHATBOT -->
-
-<script>
-document.getElementById('menuButton').addEventListener('click', () => {
-  const nav = document.getElementById('navLinks');
-  nav.classList.toggle('open');
-});
-
-document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-
-<script src="chatbot.js" defer></script>
+  </script>
 
 </body>
 </html>
