@@ -1,578 +1,121 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- CINEMATIC AUTHORVEYRA INTRO -->
+<section class="av-cinematic-intro">
 
-  <title>AuthorVeyra | Strategy for Books and Author Growth</title>
+  <video class="av-background-video" autoplay muted loop playsinline>
+    <source src="media/authorveyra-intro.mp4" type="video/mp4">
+  </video>
 
-  <meta name="description" content="AuthorVeyra helps authors investigate publishing challenges, strengthen book positioning, reach suitable readers and develop a clearer strategy for author growth.">
+  <div class="av-video-overlay"></div>
 
-  <meta name="theme-color" content="#082b23">
+  <div class="av-intro-content">
+    <span class="av-eyebrow">AUTHORVEYRA GLOBAL</span>
 
-  <link rel="icon" href="authorveyra-logo.png">
-  <link rel="stylesheet" href="styles.css">
+    <h1>
+      Every Author Has a Story.<br>
+      <span>Every Story Deserves Direction.</span>
+    </h1>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <p>
+      We investigate the challenges behind books and author careers,
+      uncover meaningful opportunities, and develop thoughtful strategies
+      for sustainable author growth.
+    </p>
 
-  <meta property="og:title" content="AuthorVeyra | Strategy for Books and Author Growth">
-  <meta property="og:description" content="Thoughtful investigation. Clear strategy. A way forward shaped around the author.">
-  <meta property="og:url" content="https://authorveyr.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://authorveyr.com/authorveyra-logo.png">
+    <div class="av-intro-actions">
+      <a href="contact.html" class="av-gold-button">
+        Discuss Your Book
+      </a>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "AuthorVeyra",
-    "url": "https://authorveyr.com/",
-    "logo": "https://authorveyr.com/authorveyra-logo.png",
-    "email": "info@authorveyr.com",
-    "description": "A strategy-led publishing consultancy helping authors investigate challenges and identify considered ways forward.",
-    "sameAs": [
-      "https://www.tiktok.com/@veyra9407",
-      "https://substack.com/@authorveyra"
-    ]
-  }
-  </script>
-</head>
-
-<body>
-
-  <!-- TOP BAR -->
-  <div class="av-top">
-    <div class="av-wrap">
-      <span>AUTHORVEYRA · BOOK & AUTHOR STRATEGY</span>
-      <span>Thoughtful insight. Meaningful direction.</span>
+      <a href="#main-content" class="av-outline-button">
+        Discover Our Approach
+      </a>
     </div>
   </div>
 
-  <!-- NAVIGATION -->
-  <header class="av-header">
-    <div class="av-wrap av-nav">
-
-      <a href="index.html" class="av-brand">
-        <img src="authorveyra-logo.png" alt="AuthorVeyra logo">
-        <span>
-          AuthorVeyra
-          <small>STRATEGY FOR AUTHORS</small>
-        </span>
-      </a>
-
-      <button class="av-menu" id="menuButton"
-        aria-label="Open navigation" aria-expanded="false">
-        ☰
-      </button>
-
-      <nav class="av-links" id="mainNavigation">
-        <a href="index.html" class="active">Home</a>
-        <a href="about.html">About</a>
-        <a href="challenges.html">Author Challenges</a>
-        <a href="approach.html">Our Approach</a>
-        <a href="publishing-support.html">Publishing</a>
-        <a href="contact.html" class="av-nav-cta">Start a Conversation</a>
-      </nav>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- CINEMATIC HERO -->
-    <section class="av-hero">
-
-      <video class="av-hero-video"
-        autoplay muted loop playsinline
-        poster="authorveyra-logo.png"
-        aria-hidden="true">
-        <source src="media/authorveyra-book-video.mp4" type="video/mp4">
-      </video>
-
-      <div class="av-hero-overlay"></div>
-
-      <div class="av-wrap av-hero-content">
-
-        <div class="av-hero-eyebrow">
-          <span class="av-dot"></span>
-          A MORE CONSIDERED APPROACH TO AUTHOR GROWTH
-        </div>
-
-        <h1>
-          Your book deserves
-          <span>more than visibility.</span>
-          It deserves the right strategy.
-        </h1>
-
-        <p class="av-hero-description">
-          Every book has a story. Every author has an ambition.
-          But reaching the right readers requires more than simply
-          publishing and hoping. It requires understanding what is
-          holding your work back—and knowing what to do next.
-        </p>
-
-        <div class="av-hero-actions">
-          <a href="contact.html" class="av-button av-button-gold">
-            Discuss Your Author Goals
-            <span>↗</span>
-          </a>
-
-          <a href="approach.html" class="av-button av-button-outline">
-            Discover Our Approach
-          </a>
-        </div>
-
-        <div class="av-hero-note">
-          <span>✦</span>
-          Strategy shaped around your book, your challenges and your goals.
-        </div>
-
-      </div>
-
-      <div class="av-hero-bottom">
-        <span>01 — UNDERSTAND</span>
-        <span>02 — INVESTIGATE</span>
-        <span>03 — MOVE FORWARD</span>
-      </div>
-
-      <button id="soundToggle" class="av-sound" type="button"
-        aria-label="Turn soundtrack on">
-        <span>♫</span>
-        <span id="soundLabel">Sound off</span>
-      </button>
-
-      <audio id="heroSound" loop preload="none">
-        <source src="media/authorveyra-cinematic-soundtrack.mp3" type="audio/mpeg">
-      </audio>
-
-    </section>
-
-    <!-- INTRODUCTION -->
-    <section class="av-section av-intro">
-      <div class="av-wrap av-intro-grid">
-
-        <div class="av-intro-left av-reveal">
-          <div class="av-eyebrow">THE AUTHORVEYRA PERSPECTIVE</div>
-
-          <h2>
-            A good book can still struggle
-            <span>to reach its readers.</span>
-          </h2>
-
-          <p>
-            Sometimes the issue is not the writing. It may be how a book
-            is positioned, how readers discover it, how its value is
-            communicated or how the author's wider presence supports
-            the work.
-          </p>
-
-          <p>
-            The visible problem is not always the real problem.
-            That is why we begin with investigation—not assumptions.
-          </p>
-
-          <a href="about.html" class="av-text-link">
-            Discover AuthorVeyra <span>→</span>
-          </a>
-        </div>
-
-        <div class="av-intro-visual av-reveal">
-          <div class="av-visual-card">
-            <span class="av-visual-label">THE PRINCIPLE</span>
-            <div class="av-visual-symbol">✦</div>
-            <h3>
-              Before recommending a direction,
-              understand the challenge.
-            </h3>
-            <p>
-              Every author deserves an approach that considers
-              their actual situation.
-            </p>
-            <div class="av-visual-line"></div>
-            <span class="av-visual-footer">AUTHORVEYRA · STRATEGY FIRST</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- AUTHOR CHALLENGES -->
-    <section class="av-section av-challenges">
-      <div class="av-wrap">
-
-        <div class="av-section-heading av-reveal">
-          <div>
-            <div class="av-eyebrow">WHAT MAY BE HOLDING YOU BACK?</div>
-            <h2>
-              Your next chapter may begin
-              <span>with the right question.</span>
-            </h2>
-          </div>
-
-          <p>
-            Different books face different challenges.
-            Understanding the specific issue is the first step
-            towards making a more informed decision.
-          </p>
-        </div>
-
-        <div class="av-cards">
-
-          <article class="av-card av-reveal">
-            <span class="av-card-number">01 / BOOK POSITIONING</span>
-            <div class="av-card-icon">◈</div>
-            <h3>Is your book reaching the readers it was written for?</h3>
-            <p>
-              A book may have value but struggle to communicate
-              its relevance. Positioning, categories, audience fit
-              and discoverability all matter.
-            </p>
-            <a href="challenges.html">Explore this challenge →</a>
-          </article>
-
-          <article class="av-card av-reveal">
-            <span class="av-card-number">02 / AUTHOR PRESENCE</span>
-            <div class="av-card-icon">✧</div>
-            <h3>Does your author identity build confidence?</h3>
-            <p>
-              Your author biography, professional presence,
-              catalogue and public positioning influence
-              how readers understand your work.
-            </p>
-            <a href="challenges.html">Explore this challenge →</a>
-          </article>
-
-          <article class="av-card av-reveal">
-            <span class="av-card-number">03 / READER DISCOVERY</span>
-            <div class="av-card-icon">◎</div>
-            <h3>Can suitable readers discover your work?</h3>
-            <p>
-              Visibility alone is not enough. Your book needs
-              a clearer route towards readers who are likely
-              to connect with its subject and message.
-            </p>
-            <a href="challenges.html">Explore this challenge →</a>
-          </article>
-
-          <article class="av-card av-reveal">
-            <span class="av-card-number">04 / LONG-TERM GROWTH</span>
-            <div class="av-card-icon">↗</div>
-            <h3>Is your book part of a bigger author strategy?</h3>
-            <p>
-              Series opportunities, backlist potential,
-              publishing decisions and author development
-              deserve a connected direction.
-            </p>
-            <a href="publishing-support.html">Explore this challenge →</a>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- STRATEGY PROCESS -->
-    <section class="av-section av-process">
-      <div class="av-wrap">
-
-        <div class="av-section-heading av-reveal">
-          <div>
-            <div class="av-eyebrow">A MORE THOUGHTFUL PROCESS</div>
-            <h2>
-              We don't begin with a package.
-              <span>We begin with understanding.</span>
-            </h2>
-          </div>
-
-          <p>
-            Recommendations should have a reason behind them.
-            Our approach is designed to connect an author's
-            actual challenges with a practical direction.
-          </p>
-        </div>
-
-        <div class="av-steps">
-
-          <div class="av-step av-reveal">
-            <span>01</span>
-            <div>
-              <h3>Understand your ambitions</h3>
-              <p>
-                We learn about your book, publishing journey,
-                current position and what you want to achieve.
-              </p>
-            </div>
-          </div>
-
-          <div class="av-step av-reveal">
-            <span>02</span>
-            <div>
-              <h3>Investigate the situation</h3>
-              <p>
-                We examine relevant positioning, reader discovery,
-                author presence and publishing factors.
-              </p>
-            </div>
-          </div>
-
-          <div class="av-step av-reveal">
-            <span>03</span>
-            <div>
-              <h3>Identify meaningful opportunities</h3>
-              <p>
-                We distinguish the important issues from
-                surface-level symptoms and consider possible
-                ways forward.
-              </p>
-            </div>
-          </div>
-
-          <div class="av-step av-reveal">
-            <span>04</span>
-            <div>
-              <h3>Develop a considered direction</h3>
-              <p>
-                You receive a clearer understanding of the
-                priorities and next steps relevant to your goals.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="av-process-link av-reveal">
-          <a href="approach.html" class="av-button av-button-dark">
-            Explore How We Work <span>→</span>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- AUTHOR MESSAGE -->
-    <section class="av-author-message">
-      <div class="av-wrap av-message-inner av-reveal">
-
-        <div class="av-message-mark">“</div>
-
-        <div>
-          <div class="av-eyebrow">A NOTE TO AUTHORS</div>
-
-          <h2>
-            Your publishing journey
-            should not be built on guesswork.
-          </h2>
-
-          <p>
-            Whether you are preparing to publish, trying to improve
-            an existing book's position or thinking about your next
-            stage of growth, a clearer understanding of your situation
-            can change the decisions you make.
-          </p>
-
-          <a href="contact.html" class="av-button av-button-gold">
-            Tell Us About Your Book <span>↗</span>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section class="av-section av-faq">
-      <div class="av-wrap av-faq-grid">
-
-        <div class="av-reveal">
-          <div class="av-eyebrow">COMMON QUESTIONS</div>
-          <h2>
-            Before we
-            <span>begin a conversation.</span>
-          </h2>
-          <p>
-            A few things authors often want to understand
-            before discussing their publishing goals.
-          </p>
-          <a href="contact.html" class="av-text-link">
-            Ask us a question →
-          </a>
-        </div>
-
-        <div class="av-faq-list av-reveal">
-
-          <details>
-            <summary>Does AuthorVeyra work with new authors?</summary>
-            <p>
-              Yes. We consider authors at different stages,
-              from preparing a first book to developing an
-              established catalogue.
-            </p>
-          </details>
-
-          <details>
-            <summary>Do you only work with books already published?</summary>
-            <p>
-              No. Publishing stage is one of the factors we
-              consider when understanding an author's goals
-              and the challenges they face.
-            </p>
-          </details>
-
-          <details>
-            <summary>How do you decide what an author needs?</summary>
-            <p>
-              We begin by understanding the book, the author's
-              ambitions and the current situation. Recommendations
-              should be based on relevant findings rather than
-              a preset package.
-            </p>
-          </details>
-
-          <details>
-            <summary>Can I discuss my book before making a decision?</summary>
-            <p>
-              Absolutely. You can introduce your book, explain
-              your current challenge and tell us what you hope
-              to achieve through our contact page.
-            </p>
-          </details>
-
-          <details>
-            <summary>Will my book information remain confidential?</summary>
-            <p>
-              We treat information shared with us professionally
-              and handle author and project details with care.
-              Please review our privacy and terms information
-              before sharing sensitive material.
-            </p>
-          </details>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section class="av-final-cta">
-      <div class="av-wrap av-final-inner av-reveal">
-
-        <div class="av-eyebrow">YOUR NEXT CHAPTER STARTS WITH A CONVERSATION</div>
-
-        <h2>
-          Let's understand what
-          <span>your book needs next.</span>
-        </h2>
-
-        <p>
-          Tell us about your book, your current challenge
-          and the author goals you want to pursue.
-        </p>
-
-        <a href="contact.html" class="av-button av-button-gold">
-          Start Your Conversation <span>↗</span>
-        </a>
-
-        <small>No generic assumptions. A conversation focused on your goals.</small>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="av-footer">
-    <div class="av-wrap">
-
-      <div class="av-footer-grid">
-
-        <div>
-          <a href="index.html" class="av-brand av-footer-brand">
-            <img src="authorveyra-logo.png" alt="AuthorVeyra logo">
-            <span>
-              AuthorVeyra
-              <small>STRATEGY FOR AUTHORS</small>
-            </span>
-          </a>
-
-          <p>
-            Thoughtful strategy for books, publishing
-            challenges and author growth.
-          </p>
-        </div>
-
-        <div>
-          <h4>Explore</h4>
-          <a href="about.html">About AuthorVeyra</a>
-          <a href="challenges.html">Author Challenges</a>
-          <a href="approach.html">Our Approach</a>
-          <a href="publishing-support.html">Publishing</a>
-        </div>
-
-        <div>
-          <h4>Connect</h4>
-          <a href="contact.html">Start a Conversation</a>
-          <a href="https://www.tiktok.com/@veyra9407" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://substack.com/@authorveyra" target="_blank" rel="noopener">Substack</a>
-          <a href="mailto:info@authorveyr.com">Email Us</a>
-        </div>
-
-        <div>
-          <h4>Information</h4>
-          <a href="terms.html">Terms & Conditions</a>
-          <a href="refund-policy.html">Refund Policy</a>
-        </div>
-
-      </div>
-
-      <div class="av-footer-bottom">
-        <span>© <span id="currentYear"></span> AuthorVeyra. All rights reserved.</span>
-        <span>Thoughtful insight. Clear direction.</span>
-      </div>
-
-    </div>
-  </footer>
-
-  <!-- AI ASSISTANT INTERFACE -->
-  <button class="av-ai-launcher" id="aiLauncher" type="button"
-    aria-label="Open AuthorVeyra assistant">
-    <span>✦</span>
-    <span>Ask AuthorVeyra</span>
+  <div class="av-intro-decoration">
+    <div class="av-orbit orbit-one"></div>
+    <div class="av-orbit orbit-two"></div>
+    <div class="av-orbit orbit-three"></div>
+    <div class="av-orbit-center">AV</div>
+  </div>
+
+  <button class="av-sound-control" id="avSoundToggle" type="button">
+    ♫ <span>Enable sound</span>
   </button>
 
-  <section class="av-ai-panel" id="aiPanel" aria-label="AuthorVeyra assistant" hidden>
+  <audio id="avBackgroundSound" loop>
+    <source src="media/authorveyra-soundtrack.mp3" type="audio/mpeg">
+  </audio>
 
-    <div class="av-ai-header">
+</section>
+
+<!-- YOUR EXISTING HOMEPAGE CONTENT STARTS HERE -->
+<main id="main-content">
+
+  <!-- KEEP ALL YOUR ORIGINAL HOMEPAGE SECTIONS HERE -->
+
+</main>
+
+<!-- AUTHORVEYRA AI ASSISTANT -->
+<div id="authorveyra-assistant">
+  <button id="assistant-open" type="button">
+    <span>✦</span> Ask AuthorVeyra
+  </button>
+
+  <div id="assistant-window" hidden>
+    <div class="assistant-heading">
+      <div class="assistant-logo">AV</div>
       <div>
         <strong>AuthorVeyra Assistant</strong>
-        <small>Here to help you get started</small>
+        <small>Author strategy and guidance</small>
       </div>
-      <button id="aiClose" type="button" aria-label="Close assistant">×</button>
+      <button id="assistant-close" type="button">×</button>
     </div>
 
-    <div class="av-ai-body" id="aiMessages">
-      <div class="av-ai-message">
+    <div id="assistant-messages">
+      <div class="assistant-bot-message">
         Welcome to AuthorVeyra. Are you working on a new book,
-        trying to improve an existing book or exploring your next
-        stage of author growth?
+        improving an existing book, or exploring your next stage
+        of author growth? Tell me what you would like to achieve.
       </div>
     </div>
 
-    <div class="av-ai-suggestions">
-      <button type="button" data-question="I have a new book and need direction.">New book</button>
-      <button type="button" data-question="I want to improve my existing book.">Existing book</button>
-      <button type="button" data-question="I want to grow as an author.">Author growth</button>
+    <div class="assistant-suggestions">
+      <button type="button">Help with my book</button>
+      <button type="button">Reach the right readers</button>
+      <button type="button">Improve my author presence</button>
     </div>
 
-    <form id="aiForm" class="av-ai-form">
-      <input id="aiInput" type="text"
-        placeholder="Tell us what you need help with..."
-        aria-label="Your message" required>
-      <button type="submit" aria-label="Send message">➤</button>
+    <form id="assistant-form">
+      <input
+        type="text"
+        id="assistant-input"
+        placeholder="Tell us about your book..."
+        required
+      >
+      <button type="submit">➤</button>
     </form>
+  </div>
+</div>
 
-  </section>
+<script src="chatbot.js" defer></script>
 
-  <script src="chatbot.js" defer></script>
+<script>
+const sound = document.getElementById("avBackgroundSound");
+const soundButton = document.getElementById("avSoundToggle");
 
-</body>
-</html>
+soundButton.addEventListener("click", async () => {
+  if (sound.paused) {
+    try {
+      await sound.play();
+      soundButton.querySelector("span").textContent = "Sound on";
+    } catch (error) {
+      soundButton.querySelector("span").textContent = "Sound unavailable";
+    }
+  } else {
+    sound.pause();
+    soundButton.querySelector("span").textContent = "Enable sound";
+  }
+});
+</script>
