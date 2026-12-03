@@ -1,19 +1,35 @@
-
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="AuthorVeyra Global is a publishing strategy company. We work with authors to understand their challenges, explore opportunities and develop practical ways forward for their books, publishing and wider ambitions.">
+  <title>AuthorVeyra Global | Book &amp; Author Strategy</title>
 
-  <meta name="theme-color" content="#173f32">
+  <meta name="description" content="AuthorVeyra Global is a strategy-led publishing consultancy helping authors investigate book and author challenges, identify opportunities and develop a considered way forward.">
+  <meta name="theme-color" content="#082b23">
+  <meta name="robots" content="index, follow">
 
-  <title>AuthorVeyra Global | Your Challenges. A Way Forward.</title>
-
+  <link rel="canonical" href="https://authorveyr.com/">
   <link rel="icon" href="authorveyra-logo.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AuthorVeyra Global | Book &amp; Author Strategy">
+  <meta property="og:description" content="Thoughtful investigation. Clear strategy. A way forward shaped around the author.">
+  <meta property="og:url" content="https://authorveyr.com/">
+  <meta property="og:image" content="https://authorveyr.com/authorveyra-logo.png">
+  <meta property="og:site_name" content="AuthorVeyra Global">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AuthorVeyra Global | Book &amp; Author Strategy">
+  <meta name="twitter:description" content="A strategy-led publishing consultancy helping authors move forward with clarity.">
+  <meta name="twitter:image" content="https://authorveyr.com/authorveyra-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="global-motion.css">
 
   <script type="application/ld+json">
   {
@@ -23,7 +39,7 @@
     "url": "https://authorveyr.com/",
     "logo": "https://authorveyr.com/authorveyra-logo.png",
     "email": "info@authorveyr.com",
-    "description": "AuthorVeyra Global is a publishing strategy company working with authors to understand challenges, explore opportunities and develop practical ways forward for their books, publishing and wider ambitions.",
+    "description": "A strategy-led publishing consultancy helping authors investigate book and author challenges, identify opportunities and develop considered ways forward.",
     "sameAs": [
       "https://www.tiktok.com/@veyra9407",
       "https://substack.com/@authorveyra"
@@ -35,818 +51,834 @@
 <body>
 
   <!-- TOP BAR -->
-  <div class="topbar">
-    <div class="wrap">
-      <span>A publishing strategy company</span>
-      <span>Your challenges. A way forward.</span>
+  <div class="av-top">
+    <div class="av-wrap">
+      <span>Strategy-led publishing guidance for authors</span>
+      <span>Thoughtful investigation · Clear direction · Practical next steps</span>
     </div>
   </div>
 
-
   <!-- NAVIGATION -->
-  <header class="nav">
-    <div class="wrap navinner">
+  <header class="av-header">
+    <div class="av-wrap av-nav">
 
-      <a class="brand" href="index.html">
-        <img src="authorveyra-logo.png" alt="AuthorVeyra Global official logo">
-
-        <span class="brandname">
+      <a class="av-brand" href="index.html" aria-label="AuthorVeyra Global home">
+        <img src="authorveyra-logo.png" alt="AuthorVeyra Global logo">
+        <span class="av-brand-name">
           AuthorVeyra Global
-          <small>AUTHOR SOLUTIONS</small>
+          <small>AUTHOR STRATEGY &amp; PUBLISHING</small>
         </span>
       </a>
 
       <button
-        class="menu"
-        aria-label="Toggle navigation"
+        class="av-menu"
+        type="button"
+        aria-label="Open navigation"
         aria-expanded="false"
-        onclick="
-          const links = document.querySelector('.links');
-          const isOpen = links.classList.toggle('open');
-          this.setAttribute('aria-expanded', isOpen);
-        ">
+        aria-controls="av-navigation">
         ☰
       </button>
 
-      <nav class="links">
-        <a class="active" href="index.html">Home</a>
+      <nav class="av-links" id="av-navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">About</a>
         <a href="challenges.html">Challenges</a>
         <a href="approach.html">Our Approach</a>
-        <a href="publishing-support.html">Publishing Support</a>
+        <a href="publishing-support.html">Publishing Perspective</a>
         <a href="contact.html">Contact</a>
       </nav>
 
-      <a class="navcta" href="contact.html">Start a conversation</a>
+      <a class="av-nav-cta" href="contact.html">Discuss your goals&nbsp; ↗</a>
 
     </div>
   </header>
 
-
   <main>
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero-grid">
+    <!-- HERO: ANIMATED STRATEGY VISUAL -->
+    <section class="av-hero">
 
-        <div>
+      <div class="av-hero-background" aria-hidden="true"></div>
+      <canvas id="av-motion" aria-hidden="true"></canvas>
 
-          <div class="eyebrow">
-            PUBLISHING STRATEGY · AUTHOR GROWTH · BOOK DISCOVERY
+      <div class="av-wrap av-hero-inner">
+
+        <div class="av-hero-content av-reveal">
+
+          <div class="av-kicker">
+            Independent thinking. Author-centred strategy.
           </div>
 
           <h1>
-            Your challenges. A way forward.
+            Bring your book’s next chapter into <em>focus.</em>
           </h1>
 
-          <p>
-            A strong book deserves to be understood, positioned and discovered. We examine the book, the author and the publishing landscape before shaping a practical strategy. Whether the challenge concerns reader discovery, book positioning, author visibility or a wider publishing ambition, we begin by identifying what is holding progress back.
+          <p class="av-hero-copy">
+            A strong book deserves more than guesswork and disconnected promotion.
+            AuthorVeyra Global takes a closer look at your book, its position,
+            your author presence and your ambitions—so the decisions that follow
+            are grounded in understanding, not assumptions.
           </p>
 
-          <div class="hero-actions">
-            <a class="btn light" href="contact.html">
-              Discuss your book and goals
+          <div class="av-hero-actions">
+            <a class="av-button av-button--gold" href="contact.html">
+              Tell us what you want to achieve&nbsp; ↗
             </a>
 
-            <a class="btn outline" href="about.html">
-              Get to know AuthorVeyra Global
+            <a class="av-button av-button--ghost" href="approach.html">
+              Explore our approach
             </a>
           </div>
 
-        </div>
-
-        <div class="hero-art book-motion-stage">
-          <div class="book-motion-frame">
-            <img src="book-motion.gif" alt="An emerald hardcover book opening and its pages turning in a cinematic publishing animation" width="508" height="337" fetchpriority="high">
-            <span class="motion-caption">FROM MANUSCRIPT TO POSSIBILITY</span>
-          </div>
-          <div class="art-note">
-            Every book holds<br>
-            a world of possibility.
-          </div>
-          <span class="orbit-word orbit-one">DISCOVER</span><span class="orbit-word orbit-two">POSITION</span><span class="orbit-word orbit-three">GROW</span>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- COMPANY PURPOSE -->
-    <section class="section">
-
-      <div class="wrap split">
-
-        <div>
-
-          <div class="eyebrow">
-            Why AuthorVeyra Global exists
-          </div>
-
-          <h2>
-            Authors deserve more than a list of services.
-          </h2>
-
-          <p class="lead">
-            An author's problem does not always fit neatly
-            into a predefined service or package. Sometimes
-            the real issue is not immediately clear. Sometimes
-            several different challenges are connected.
-          </p>
-
-          <p>
-            AuthorVeyra Global was established as a company to bring
-            a team-based, considered approach to the challenges
-            authors encounter throughout their work.
-          </p>
-
-          <p>
-            Rather than asking authors to choose from a fixed
-            list of services, we begin by understanding their
-            circumstances, what they want to accomplish and
-            what may be standing in the way.
-          </p>
-
-          <a class="btn" href="about.html">
-            Learn about our company
-          </a>
-
-        </div>
-
-        <div class="quote-panel">
-
-          <p>
-            "The starting point is not what we want to sell.
-            It is understanding what the author actually needs."
-          </p>
-
-          <p style="font:13px 'DM Sans';color:#64736a;margin-top:22px">
-            THE AuthorVeyra Global PRINCIPLE
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- UNDERSTANDING AUTHOR CHALLENGES -->
-    <section class="section white">
-
-      <div class="wrap">
-
-        <div class="section-head">
-
-          <div class="eyebrow">
-            Understanding the bigger picture
-          </div>
-
-          <h2>
-            Every author has a different situation.
-          </h2>
-
-          <p class="lead">
-            The challenge may be connected to one book,
-            several books, a publishing decision or the
-            direction of an author's wider work.
-            We take the time to understand the situation
-            before considering what should happen next.
-          </p>
-
-        </div>
-
-
-        <div class="grid3">
-
-          <div class="tile">
-
-            <div class="num">THE BOOK</div>
-
-            <h3>
-              When a book is not achieving what you hoped
-            </h3>
-
-            <p>
-              Perhaps the book is not reaching the readers
-              you intended, its value is not being communicated
-              clearly, or its current presentation needs attention.
-            </p>
-
-          </div>
-
-
-          <div class="tile">
-
-            <div class="num">THE AUTHOR</div>
-
-            <h3>
-              When your wider ambitions need direction
-            </h3>
-
-            <p>
-              You may be developing your author identity,
-              building a readership, connecting your work
-              or considering what your next stage should involve.
-            </p>
-
-          </div>
-
-
-          <div class="tile">
-
-            <div class="num">THE PUBLISHING JOURNEY</div>
-
-            <h3>
-              When the next step is more complicated
-            </h3>
-
-            <p>
-              New publishing decisions, distribution questions,
-              international opportunities and connected project
-              requirements may need a broader perspective.
-            </p>
-
+          <div class="av-trustline">
+            <span>Research before recommendation</span>
+            <span>Direction shaped around your goals</span>
           </div>
 
         </div>
 
+        <!-- ANIMATED STRATEGY GRAPHIC -->
+        <div class="av-visual av-reveal" aria-label="AuthorVeyra strategy and research illustration">
 
-        <div style="text-align:center;margin-top:35px">
-
-          <a class="btn" href="challenges.html">
-            Explore the challenges we understand
-          </a>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- OUR WAY OF THINKING -->
-    <section class="section">
-
-      <div class="wrap split">
-
-        <div>
-
-          <div class="eyebrow">
-            A considered company approach
+          <div class="av-visual-ring">
+            <span class="av-visual-orbit"></span>
           </div>
 
-          <h2>
-            Understand the problem before deciding on the response.
-          </h2>
+          <div class="av-visual-ring av-visual-ring-two"></div>
 
-          <p class="lead">
-            A recommendation is only useful when it addresses
-            the real situation. That is why we do not assume
-            that the first problem an author mentions is
-            necessarily the only issue that needs attention.
-          </p>
-
-          <p>
-            We consider the author's objectives, the work
-            involved, the available possibilities and the
-            practical requirements of moving forward.
-          </p>
-
-          <p>
-            The response should be shaped around what the
-            situation requires—not around a predetermined
-            package.
-          </p>
-
-          <a class="btn" href="approach.html">
-            Discover our approach
-          </a>
-
-        </div>
-
-
-        <div class="quote-panel">
-
-          <p>
-            "Different challenges require different thinking.
-            The right response begins with understanding
-            the whole situation."
-          </p>
-
-          <p style="font:13px 'DM Sans';color:#64736a;margin-top:22px">
-            HOW WE THINK
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- WIDER PUBLISHING AMBITIONS -->
-    <section class="section white">
-
-      <div class="wrap split">
-
-        <div>
-
-          <div class="eyebrow">
-            Beyond individual book challenges
+          <div class="av-strategy-core">
+            <span class="av-core-label">THE AUTHOR</span>
+            <strong>STRATEGY</strong>
+            <span class="av-core-line"></span>
+            <small>Insight into direction</small>
           </div>
 
-          <h2>
-            Some ambitions require a wider publishing perspective.
-          </h2>
-
-          <p class="lead">
-            An author's plans may extend beyond writing,
-            publishing or promoting an individual title.
-            They may involve several connected decisions
-            that need to be considered together.
-          </p>
-
-          <p>
-            These situations can include publishing direction,
-            reaching new markets, distribution considerations,
-            commercial relationships and the coordination
-            of different parts of a project.
-          </p>
-
-          <p>
-            AuthorVeyra Global considers the wider requirements
-            of an author's publishing journey and helps
-            identify sensible ways to approach them.
-          </p>
-
-          <a class="btn" href="publishing-support.html">
-            Explore wider publishing support
-          </a>
-
-        </div>
-
-
-        <div class="quote-panel">
-
-          <p>
-            "Sometimes moving forward requires looking
-            beyond the immediate challenge and understanding
-            how the different parts of the author's ambition
-            connect."
-          </p>
-
-          <p style="font:13px 'DM Sans';color:#64736a;margin-top:22px">
-            THE WIDER PUBLISHING PICTURE
-          </p>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- HOW WE WORK -->
-    <section class="section green">
-
-      <div class="wrap split">
-
-        <div>
-
-          <div class="eyebrow">
-            From conversation to action
-          </div>
-
-          <h2>
-            A clear process. A response shaped around your situation.
-          </h2>
-
-          <p class="lead">
-            Authors should understand how their enquiry
-            will be considered and what happens before
-            any work begins.
-          </p>
-
-          <p>
-            Our approach is designed to move from an
-            understanding of the challenge to an agreed
-            response, with the responsibilities and
-            requirements made clear.
-          </p>
-
-          <a class="btn light" href="approach.html">
-            See how we work
-          </a>
-
-        </div>
-
-
-        <div>
-
-          <div class="step">
-
-            <div class="stepno">01</div>
-
+          <div class="av-float-card av-float-card-one">
+            <span class="av-float-icon">01</span>
             <div>
-              <h3>Listen and understand</h3>
+              <strong>Research</strong>
+              <small>Understand the situation</small>
+            </div>
+          </div>
 
-              <p class="lead">
-                Understand the author's ambition,
-                circumstances and concerns.
+          <div class="av-float-card av-float-card-two">
+            <span class="av-float-icon">02</span>
+            <div>
+              <strong>Positioning</strong>
+              <small>Identify what matters</small>
+            </div>
+          </div>
+
+          <div class="av-float-card av-float-card-three">
+            <span class="av-float-icon">03</span>
+            <div>
+              <strong>Direction</strong>
+              <small>Choose the way forward</small>
+            </div>
+          </div>
+
+          <div class="av-visual-caption">
+            Your work. Your ambition.<br>
+            A considered way forward.
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="av-hero-bottom">
+        <span>INVESTIGATE</span>
+        <i></i>
+        <span>UNDERSTAND</span>
+        <i></i>
+        <span>STRATEGISE</span>
+        <i></i>
+        <span>MOVE FORWARD</span>
+      </div>
+
+      <!-- SOUND CONTROL -->
+      <audio id="av-hero-audio" loop preload="none">
+        <source src="media/authorveyra-cinematic-soundtrack.mp3" type="audio/mpeg">
+      </audio>
+
+      <button
+        class="av-sound-toggle"
+        id="av-sound-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Turn background music on">
+        ♫ <span>Sound off</span>
+      </button>
+
+    </section>
+
+    <!-- WORKING PRINCIPLES -->
+    <div class="av-proofbar" aria-label="Our working principles">
+      <div class="av-wrap">
+
+        <div class="av-proof">
+          <span>✦</span>
+          <div>
+            <b>Understand the situation</b>
+            <small>Look beyond the obvious</small>
+          </div>
+        </div>
+
+        <div class="av-proof">
+          <span>✦</span>
+          <div>
+            <b>Identify meaningful priorities</b>
+            <small>Separate symptoms from causes</small>
+          </div>
+        </div>
+
+        <div class="av-proof">
+          <span>✦</span>
+          <div>
+            <b>Choose a clear direction</b>
+            <small>Make informed next decisions</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- COMPANY PERSPECTIVE -->
+    <section class="av-section">
+      <div class="av-wrap av-intro-grid">
+
+        <div class="av-reveal">
+          <div class="av-eyebrow">The AuthorVeyra perspective</div>
+
+          <h2>
+            Strategy should begin with the author—not a preset package.
+          </h2>
+
+          <p class="av-lead">
+            A book can be well written and still struggle to find its place
+            in the market. An author can have an important message but lack
+            a clear route to the readers who would value it. The visible
+            problem is not always the underlying one.
+          </p>
+
+          <p>
+            We begin by understanding your work, your goals and the barriers
+            between your current position and the progress you want to make.
+            Only then can a useful strategy take shape.
+          </p>
+
+          <a class="av-card-link" href="about.html">
+            Get to know AuthorVeyra Global
+          </a>
+        </div>
+
+        <aside class="av-note av-reveal">
+          <p>
+            “The right strategy does not start with a service to sell.
+            It starts with the question that matters: what will help
+            this author move forward?”
+          </p>
+          <small>Our guiding principle</small>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- AREAS WE INVESTIGATE -->
+    <section class="av-section av-section--white">
+      <div class="av-wrap">
+
+        <div class="av-heading-row av-reveal">
+          <div>
+            <div class="av-eyebrow">Where we look more closely</div>
+            <h2>Find the issue beneath the surface.</h2>
+          </div>
+
+          <p class="av-lead">
+            We investigate the factors that shape how a book is understood,
+            discovered and chosen—and how an author’s wider presence supports
+            long-term ambitions.
+          </p>
+        </div>
+
+        <div class="av-cards">
+
+          <article class="av-card av-reveal">
+            <div class="av-card-no">01 / BOOK POSITIONING</div>
+            <h3>Is the book positioned for the readers it is meant to reach?</h3>
+            <p>
+              We consider audience fit, genre and category signals,
+              discoverability, competing titles and the clarity of the
+              book’s promise to prospective readers.
+            </p>
+            <a class="av-card-link" href="challenges.html">
+              Explore book challenges
+            </a>
+          </article>
+
+          <article class="av-card av-reveal">
+            <div class="av-card-no">02 / AUTHOR PRESENCE</div>
+            <h3>Does your author presence build recognition and confidence?</h3>
+            <p>
+              Your biography, author page, catalogue, public presence and
+              professional positioning all influence how readers and
+              publishing partners understand your work.
+            </p>
+            <a class="av-card-link" href="challenges.html">
+              Explore author challenges
+            </a>
+          </article>
+
+          <article class="av-card av-reveal">
+            <div class="av-card-no">03 / PUBLISHING DIRECTION</div>
+            <h3>Are your publishing decisions connected to a bigger plan?</h3>
+            <p>
+              Publishing opportunities, marketing choices, series potential
+              and backlist decisions deserve to be considered in the context
+              of your wider goals—not as isolated activities.
+            </p>
+            <a class="av-card-link" href="publishing-support.html">
+              Explore the wider picture
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR METHOD -->
+    <section class="av-section av-section--deep">
+      <div class="av-wrap av-method-grid">
+
+        <div class="av-method-intro av-reveal">
+          <div class="av-eyebrow">How we approach the work</div>
+
+          <h2>From understanding to a strategy you can act on.</h2>
+
+          <p class="av-lead">
+            Our work follows a deliberate sequence: understand the ambition,
+            investigate the evidence, identify priorities and agree a
+            practical direction.
+          </p>
+
+          <a class="av-button av-button--gold" href="approach.html">
+            See how we work&nbsp; ↗
+          </a>
+        </div>
+
+        <div class="av-method-list">
+
+          <div class="av-method av-reveal">
+            <div class="av-method-num">01</div>
+            <div>
+              <h3>Understand your ambition</h3>
+              <p>
+                Understand what you are trying to achieve, what has already
+                been tried and what matters most to you.
               </p>
             </div>
-
           </div>
 
-
-          <div class="step">
-
-            <div class="stepno">02</div>
-
+          <div class="av-method av-reveal">
+            <div class="av-method-num">02</div>
             <div>
-              <h3>Examine the situation</h3>
-
-              <p class="lead">
-                Consider the underlying issues,
-                requirements and available opportunities.
+              <h3>Examine the book and its context</h3>
+              <p>
+                Examine the book, its presentation, author presence or
+                publishing situation to identify relevant gaps and opportunities.
               </p>
             </div>
-
           </div>
 
-
-          <div class="step">
-
-            <div class="stepno">03</div>
-
+          <div class="av-method av-reveal">
+            <div class="av-method-num">03</div>
             <div>
-              <h3>Develop a practical response</h3>
-
-              <p class="lead">
-                Identify an appropriate direction
-                and explain the recommended work.
+              <h3>Identify priorities and opportunities</h3>
+              <p>
+                Set out the priorities, explain the reasoning and recommend
+                a practical direction suited to the situation.
               </p>
             </div>
-
           </div>
 
-
-          <div class="step">
-
-            <div class="stepno">04</div>
-
+          <div class="av-method av-reveal">
+            <div class="av-method-num">04</div>
             <div>
-              <h3>Agree and move forward</h3>
-
-              <p class="lead">
-                Clarify the scope, responsibilities,
-                deliverables, timing and costs before
-                agreed work begins.
+              <h3>Set out the way forward</h3>
+              <p>
+                Clarify the scope, responsibilities, deliverables, timing
+                and costs before any agreed work begins.
               </p>
             </div>
-
           </div>
 
         </div>
-
       </div>
-
     </section>
 
+    <!-- PROFESSIONAL STANDARDS -->
+    <section class="av-section">
+      <div class="av-wrap">
 
-    <!-- COMPANY STANDARDS -->
-    <section class="section">
-
-      <div class="wrap">
-
-        <div class="section-head">
-
-          <div class="eyebrow">
-            Our professional standards
-          </div>
+        <div class="av-reveal">
+          <div class="av-eyebrow">The standards behind the strategy</div>
 
           <h2>
-            A professional relationship should be clear from the beginning.
+            Clear thinking. Honest recommendations. Respect for your work.
           </h2>
 
-          <p class="lead">
-            Authors should be able to understand who they are
-            working with, what has been agreed and how their
-            project will be handled. These principles should
-            guide every AuthorVeyra Global engagement.
+          <p class="av-lead">
+            Authors deserve to know what is being recommended, why it matters,
+            what it involves and what it will cost—before deciding whether to proceed.
           </p>
-
         </div>
 
+        <div class="av-principles">
 
-        <div class="grid3">
-
-          <div class="tile">
-
-            <div class="num">01 / CLARITY</div>
-
-            <h3>
-              Clear expectations
-            </h3>
-
+          <div class="av-principle">
+            <b>01 / CLARITY</b>
+            <h3>Defined expectations</h3>
             <p>
-              The proposed work, expected deliverables,
-              responsibilities, timing and costs should
-              be explained before an author makes a commitment.
+              The proposed work, deliverables, responsibilities and costs
+              should be clear before commitment.
             </p>
-
           </div>
 
-
-          <div class="tile">
-
-            <div class="num">02 / HONESTY</div>
-
-            <h3>
-              Considered recommendations
-            </h3>
-
+          <div class="av-principle">
+            <b>02 / HONESTY</b>
+            <h3>Grounded recommendations</h3>
             <p>
-              Recommendations should reflect the author's
-              actual situation. We should not promise
-              guaranteed sales, results or outcomes.
+              No guaranteed sales or unrealistic promises. Recommendations
+              should reflect the evidence and situation.
             </p>
-
           </div>
 
-
-          <div class="tile">
-
-            <div class="num">03 / RESPONSIBILITY</div>
-
-            <h3>
-              Defined responsibilities
-            </h3>
-
+          <div class="av-principle">
+            <b>03 / RESPECT</b>
+            <h3>Care for your work</h3>
             <p>
-              Authors should know who is responsible for
-              agreed work, how any external specialists
-              are involved and how project communication
-              will be handled.
+              Your creative work, information, decisions and professional
+              interests should be treated respectfully.
             </p>
-
           </div>
 
-
-          <div class="tile">
-
-            <div class="num">04 / RESPECT</div>
-
-            <h3>
-              Respect for authors and their work
-            </h3>
-
+          <div class="av-principle">
+            <b>04 / ACCOUNTABILITY</b>
+            <h3>Agreed responsibilities</h3>
             <p>
-              An author's creative work, materials,
-              decisions and professional interests
-              should be treated with respect.
+              Communication and project responsibilities should be understood
+              and handled transparently.
             </p>
-
-          </div>
-
-
-          <div class="tile">
-
-            <div class="num">05 / TRANSPARENCY</div>
-
-            <h3>
-              Open communication
-            </h3>
-
-            <p>
-              Important project decisions, changes
-              and requirements should be communicated
-              clearly rather than left uncertain.
-            </p>
-
-          </div>
-
-
-          <div class="tile">
-
-            <div class="num">06 / ACCOUNTABILITY</div>
-
-            <h3>
-              Agreed work matters
-            </h3>
-
-            <p>
-              Responsibilities and progress should be
-              handled in line with the commitments
-              made for each agreed project.
-            </p>
-
           </div>
 
         </div>
-
       </div>
-
     </section>
 
+    <!-- FINAL CALL TO ACTION -->
+    <section class="av-section av-cta">
+      <div class="av-wrap av-cta-inner av-reveal">
 
-    <!-- FINAL CTA -->
-    <section class="section white">
-
-      <div
-        class="wrap"
-        style="text-align:center;max-width:800px">
-
-        <div class="eyebrow">
-          Begin with a conversation
-        </div>
+        <div class="av-eyebrow">Start with the challenge—not a sales pitch</div>
 
         <h2>
-          Tell us what you are trying to make possible.
+          Let’s begin with what you want your book to achieve.
         </h2>
 
-        <p class="lead">
-          You do not need to have everything figured out
-          before contacting us. Tell AuthorVeyra Global about
-          your work, your ambition or the challenge
-          you are facing. We can begin by understanding
-          the situation and considering the next step.
+        <p class="av-lead">
+          Share your book, your ambitions and the challenge you are trying
+          to solve. You do not need to arrive with a ready-made solution.
+          A clear conversation is a good place to begin.
         </p>
 
-        <a class="btn" href="contact.html">
-          Start a conversation
+        <a class="av-button" href="contact.html">
+          Discuss your book and goals&nbsp; ↗
         </a>
 
       </div>
-
     </section>
 
   </main>
 
-
   <!-- FOOTER -->
-  <footer class="footer">
+  <footer class="av-footer">
+    <div class="av-wrap">
 
-    <div class="wrap">
+      <div class="av-footer-grid">
 
-      <div class="footgrid">
-
-
-        <!-- COMPANY -->
         <div>
-
-          <a class="brand" href="index.html">
-
-            <img src="authorveyra-logo.png" alt="">
-
-            <span class="brandname" style="color:white">
+          <a class="av-brand" href="index.html">
+            <img src="authorveyra-logo.png" alt="AuthorVeyra Global logo">
+            <span class="av-brand-name">
               AuthorVeyra Global
-              <small style="color:#d5ad55">
-                AUTHOR SOLUTIONS
-              </small>
+              <small>AUTHOR STRATEGY &amp; PUBLISHING</small>
             </span>
-
           </a>
 
-          <p style="max-width:370px;margin-top:22px">
-            AuthorVeyra Global is a publishing strategy company
-            built around understanding authors' challenges,
-            considering their ambitions and helping shape
-            practical ways forward.
-          </p>
-
-          <div class="tagline">
-            Your challenges. A way forward.
-          </div>
-
-        </div>
-
-
-        <!-- EXPLORE -->
-        <div>
-
-          <h4>Explore</h4>
-
-          <div class="footlinks">
-
-            <a href="index.html">Home</a>
-
-            <a href="about.html">About AuthorVeyra Global</a>
-
-            <a href="challenges.html">Author Challenges</a>
-
-            <a href="approach.html">Our Approach</a>
-
-            <a href="publishing-support.html">Publishing Support</a>
-
-            <a href="contact.html">Contact</a>
-
-          </div>
-
-        </div>
-
-
-        <!-- SOCIAL -->
-        <div>
-
-          <h4>Connect with us</h4>
-
           <p>
-            Follow AuthorVeyra Global for ideas, updates
-            and perspectives for authors.
+            We help authors investigate the challenges around their books
+            and ambitions, then consider a practical strategy for moving forward.
           </p>
 
-          <div class="social-links">
-
-            <a
-              class="social-link"
-              href="https://www.tiktok.com/@veyra9407"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="AuthorVeyra Global on TikTok">
-
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.2v13.67a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6.05.87.13V9.63a6.1 6.1 0 1 0 5.23 6.04V8.72a8 8 0 0 0 4.67 1.5V7.04c-.3 0-.6-.12-.9-.35Z"/>
-              </svg>
-
-              TikTok
-
-            </a>
-
-
-            <a
-              class="social-link"
-              href="https://substack.com/@authorveyra"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="AuthorVeyra Global on Substack">
-
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M3 3h18v2H3V3Zm0 4h18v2H3V7Zm0 4h18v2H3v-2Zm0 4 9 6 9-6v-2H3v2Z"/>
-              </svg>
-
-              Substack
-
-            </a>
-
+          <div class="av-footer-tag">
+            Your work. Your ambition. A way forward.
           </div>
-
         </div>
 
-
-        <!-- INFORMATION -->
         <div>
-
-          <h4>Information</h4>
-
-          <div class="footlinks">
-
-            <a href="refund-policy.html">
-              Refund Policy
-            </a>
-
-            <a href="terms.html">
-              Terms & Conditions
-            </a>
-
-            <a href="mailto:info@authorveyr.com">
-              info@authorveyr.com
-            </a>
-
+          <h3>Explore</h3>
+          <div class="av-footer-links">
+            <a href="about.html">About AuthorVeyra</a>
+            <a href="challenges.html">Author Challenges</a>
+            <a href="approach.html">Our Approach</a>
+            <a href="publishing-support.html">Publishing Perspective</a>
+            <a href="contact.html">Contact</a>
           </div>
+        </div>
 
+        <div>
+          <h3>Connect</h3>
+          <p>
+            Ideas and perspectives for authors, books and the publishing journey.
+          </p>
+
+          <div class="av-social">
+            <a href="https://www.tiktok.com/@veyra9407" target="_blank" rel="noopener noreferrer">TikTok ↗</a>
+            <a href="https://substack.com/@authorveyra" target="_blank" rel="noopener noreferrer">Substack ↗</a>
+            <a href="mailto:info@authorveyr.com">Email ↗</a>
+          </div>
         </div>
 
       </div>
 
-
-      <div class="copyright">
-
+      <div class="av-legal">
         <span>
-          © 2026 AuthorVeyra Global. All rights reserved.
+          © <span id="av-year">2026</span> AuthorVeyra Global. All rights reserved.
         </span>
 
-        <span>
-          Thoughtful solutions for authors and their work.
-        </span>
-
+        <div class="av-legal-links">
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="refund-policy.html">Refund Policy</a>
+          <a href="contact.html">Contact</a>
+        </div>
       </div>
 
     </div>
-
   </footer>
 
+  <!-- HOMEPAGE JAVASCRIPT -->
+  <script>
+    (() => {
+      "use strict";
 
-<div class="av-chat-launcher" id="av-chat-launcher">
-  <button class="av-chat-toggle" id="av-chat-toggle" type="button" aria-label="Open AuthorVeyra Global assistant" aria-expanded="false"><span aria-hidden="true">✦</span><span>Ask AuthorVeyra Global</span></button>
-</div>
-<section class="av-chat-panel" id="av-chat-panel" aria-label="AuthorVeyra Global website assistant" aria-hidden="true">
-  <header class="av-chat-head"><div class="av-chat-avatar">A</div><div><strong>AuthorVeyra Global</strong><small>Book and publishing guidance</small></div><button class="av-chat-close" id="av-chat-close" type="button" aria-label="Close chat">×</button></header>
-  <div class="av-chat-messages" id="av-chat-messages" aria-live="polite"><div class="av-chat-message bot">Welcome to AuthorVeyra Global. Tell me what you are trying to achieve with your book or author journey, and I can help you find the right place to start.</div><div class="av-chat-suggestions"><button type="button" data-question="How does AuthorVeyra Global help authors?">How can you help my book?</button><button type="button" data-question="What happens after I contact you?">What happens next?</button><button type="button" data-question="Do you guarantee book sales?">Do you guarantee sales?</button></div></div>
-  <form class="av-chat-form" id="av-chat-form"><label class="sr-only" for="av-chat-input">Type your question</label><input id="av-chat-input" name="question" type="text" autocomplete="off" placeholder="Ask a question…" maxlength="500" required><button type="submit" aria-label="Send question">↑</button></form>
-  <p class="av-chat-foot">For a review of your specific book, <a href="contact.html">tell us about your goal</a>.</p>
-</section>
-<script src="site.js" defer></script>
+      /* MOBILE NAVIGATION */
+      const menu = document.querySelector(".av-menu");
+      const nav = document.querySelector(".av-links");
+
+      if (menu && nav) {
+        menu.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+
+          menu.setAttribute("aria-expanded", String(open));
+          menu.setAttribute(
+            "aria-label",
+            open ? "Close navigation" : "Open navigation"
+          );
+
+          menu.textContent = open ? "×" : "☰";
+        });
+
+        nav.querySelectorAll("a").forEach(link => {
+          link.addEventListener("click", () => {
+            nav.classList.remove("is-open");
+            menu.setAttribute("aria-expanded", "false");
+            menu.setAttribute("aria-label", "Open navigation");
+            menu.textContent = "☰";
+          });
+        });
+      }
+
+      /* AUTOMATIC COPYRIGHT YEAR */
+      const year = document.getElementById("av-year");
+
+      if (year) {
+        year.textContent = new Date().getFullYear();
+      }
+
+      /* OPTIONAL BACKGROUND SOUND */
+      const audio = document.getElementById("av-hero-audio");
+      const soundButton = document.getElementById("av-sound-toggle");
+
+      if (audio && soundButton) {
+        audio.volume = 0.20;
+
+        soundButton.addEventListener("click", async () => {
+          const turningOn = audio.paused;
+          const label = soundButton.querySelector("span");
+
+          if (turningOn) {
+            try {
+              await audio.play();
+
+              soundButton.setAttribute("aria-pressed", "true");
+              soundButton.setAttribute(
+                "aria-label",
+                "Turn background music off"
+              );
+
+              if (label) label.textContent = "Sound on";
+
+            } catch (error) {
+              if (label) label.textContent = "Sound unavailable";
+            }
+
+          } else {
+            audio.pause();
+
+            soundButton.setAttribute("aria-pressed", "false");
+            soundButton.setAttribute(
+              "aria-label",
+              "Turn background music on"
+            );
+
+            if (label) label.textContent = "Sound off";
+          }
+        });
+      }
+
+      /* REVEAL SECTIONS AS THEY ENTER THE SCREEN */
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const revealElements = document.querySelectorAll(".av-reveal");
+
+      if (
+        reduceMotion ||
+        !("IntersectionObserver" in window)
+      ) {
+        revealElements.forEach(element => {
+          element.classList.add("is-visible");
+        });
+
+      } else {
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        revealElements.forEach(element => {
+          observer.observe(element);
+        });
+      }
+
+      /* LIGHTWEIGHT HERO STRATEGY ANIMATION */
+      const canvas = document.getElementById("av-motion");
+
+      if (!canvas || reduceMotion) return;
+
+      const context = canvas.getContext("2d");
+
+      if (!context) return;
+
+      let width = 0;
+      let height = 0;
+      let pixelRatio = 1;
+      let animationFrame = 0;
+      let lastFrame = 0;
+      let resizeTimer;
+
+      const nodes = [
+        { x: 0.12, y: 0.25 },
+        { x: 0.30, y: 0.72 },
+        { x: 0.48, y: 0.34 },
+        { x: 0.66, y: 0.77 },
+        { x: 0.85, y: 0.30 },
+        { x: 0.92, y: 0.62 },
+        { x: 0.72, y: 0.17 },
+        { x: 0.36, y: 0.15 }
+      ];
+
+      const connections = [
+        [0, 1],
+        [0, 2],
+        [1, 2],
+        [1, 3],
+        [2, 3],
+        [2, 6],
+        [2, 7],
+        [3, 4],
+        [3, 5],
+        [4, 5],
+        [4, 6],
+        [6, 7]
+      ];
+
+      function resizeCanvas() {
+        const bounds = canvas.getBoundingClientRect();
+
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        width = bounds.width;
+        height = bounds.height;
+
+        canvas.width = Math.round(width * pixelRatio);
+        canvas.height = Math.round(height * pixelRatio);
+
+        context.setTransform(
+          pixelRatio,
+          0,
+          0,
+          pixelRatio,
+          0,
+          0
+        );
+      }
+
+      function drawNetwork(time) {
+        if (document.hidden) return;
+
+        if (time - lastFrame < 30) {
+          animationFrame = requestAnimationFrame(drawNetwork);
+          return;
+        }
+
+        lastFrame = time;
+
+        context.clearRect(0, 0, width, height);
+
+        const mobile = width < 760;
+
+        const adjustedNodes = nodes.map((node, index) => {
+          const x = mobile
+            ? 0.08 + node.x * 0.84
+            : 0.05 + node.x * 0.90;
+
+          const y = node.y + Math.sin(
+            time * 0.00045 + index
+          ) * 0.018;
+
+          return {
+            x: x * width,
+            y: y * height
+          };
+        });
+
+        /* CONNECTED RESEARCH AND STRATEGY PATHWAYS */
+        context.save();
+
+        context.lineWidth = 1;
+        context.strokeStyle = "rgba(222, 193, 132, 0.18)";
+
+        connections.forEach(([start, end]) => {
+          const a = adjustedNodes[start];
+          const b = adjustedNodes[end];
+
+          context.beginPath();
+          context.moveTo(a.x, a.y);
+          context.lineTo(b.x, b.y);
+          context.stroke();
+        });
+
+        context.restore();
+
+        /* NODE POINTS */
+        adjustedNodes.forEach((node, index) => {
+          const pulse = 2.4 + Math.sin(
+            time * 0.001 + index
+          ) * 0.7;
+
+          context.beginPath();
+          context.arc(node.x, node.y, pulse, 0, Math.PI * 2);
+
+          context.fillStyle = "rgba(232, 202, 145, 0.75)";
+          context.fill();
+
+          context.beginPath();
+          context.arc(node.x, node.y, pulse * 3.5, 0, Math.PI * 2);
+
+          context.strokeStyle = "rgba(232, 202, 145, 0.14)";
+          context.lineWidth = 1;
+          context.stroke();
+        });
+
+        /* MOVING LIGHT ALONG THE STRATEGY PATH */
+        const progress = (time * 0.000035) % 1;
+
+        const pathA = adjustedNodes[0];
+        const pathB = adjustedNodes[2];
+        const pathC = adjustedNodes[4];
+
+        let x;
+        let y;
+
+        if (progress < 0.5) {
+          const p = progress * 2;
+
+          x = pathA.x + (pathB.x - pathA.x) * p;
+          y = pathA.y + (pathB.y - pathA.y) * p;
+
+        } else {
+          const p = (progress - 0.5) * 2;
+
+          x = pathB.x + (pathC.x - pathB.x) * p;
+          y = pathB.y + (pathC.y - pathB.y) * p;
+        }
+
+        const glow = context.createRadialGradient(
+          x, y, 1,
+          x, y, 23
+        );
+
+        glow.addColorStop(0, "rgba(255, 229, 176, 0.75)");
+        glow.addColorStop(1, "rgba(255, 229, 176, 0)");
+
+        context.fillStyle = glow;
+        context.beginPath();
+        context.arc(x, y, 23, 0, Math.PI * 2);
+        context.fill();
+
+        context.beginPath();
+        context.arc(x, y, 3, 0, Math.PI * 2);
+        context.fillStyle = "#f0d69b";
+        context.fill();
+
+        animationFrame = requestAnimationFrame(drawNetwork);
+      }
+
+      resizeCanvas();
+
+      animationFrame = requestAnimationFrame(drawNetwork);
+
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+          resizeCanvas();
+        }, 150);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          cancelAnimationFrame(animationFrame);
+        } else {
+          lastFrame = 0;
+          animationFrame = requestAnimationFrame(drawNetwork);
+        }
+      });
+
+    })();
+  </script>
+
+  <!-- KEEP THE EXISTING CHATBOT -->
+  <script src="chatbot.js" defer></script>
 
 </body>
 </html>
