@@ -1,33 +1,367 @@
-(function(){
-  const panel=document.getElementById('av-chat-panel');
-  const toggle=document.getElementById('av-chat-toggle');
-  const close=document.getElementById('av-chat-close');
-  const form=document.getElementById('av-chat-form');
-  const input=document.getElementById('av-chat-input');
-  const messages=document.getElementById('av-chat-messages');
-  if(!panel||!toggle||!form||!input||!messages)return;
-  function openChat(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');input.focus();}
-  function closeChat(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false');toggle.focus();}
-  toggle.addEventListener('click',()=>panel.classList.contains('open')?closeChat():openChat());
-  close&&close.addEventListener('click',closeChat);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))closeChat();});
-  function addMessage(text,who){const el=document.createElement('div');el.className='av-chat-message '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
-  const answers=[
-    {keys:['how do you help','help authors','what do you do','how can you help','services','work with authors'],answer:"AuthorVeyra starts by understanding the author’s goal and the challenge behind it. We examine the book, its presentation, discoverability, intended readership and wider publishing context, then recommend a practical strategy. Any further work is agreed clearly before it begins."},
-    {keys:['process','what happens','contact','enquiry','next step','after i contact'],answer:"First, tell us about your book, what you want to achieve and what feels difficult right now. We review the information you share, ask any necessary questions and consider whether we can help. If there is a suitable way forward, we explain the proposed scope, responsibilities, timing and fee before you decide."},
-    {keys:['guarantee','guaranteed','sales','revenue','rankings','reviews'],answer:"No. AuthorVeyra does not guarantee sales, revenue, rankings, reviews or audience growth. Our work is intended to improve strategic decisions and the way a book or author is positioned. Results depend on many factors outside any consultancy’s control."},
-    {keys:['price','cost','fee','how much','pricing'],answer:"The fee depends on the author’s objective, the complexity of the challenge and the work required. We discuss the situation first and provide a clear proposal before any paid work begins. There is no obligation to proceed after making an enquiry."},
-    {keys:['book visibility','discoverability','readers','not selling','not reaching','amazon'],answer:"A book’s visibility can be affected by several connected factors, including audience fit, positioning, categories, keywords, metadata, the product page and the clarity of its reason-to-read. We would need to review the specific book before identifying which factors matter in your case."},
-    {keys:['publisher','publishing','distribution','international','market','rights'],answer:"Publishing decisions can involve routes to market, distribution, availability, audience expectations and suitable professional relationships. AuthorVeyra can help examine the requirements and clarify practical next steps. The appropriate approach depends on the book and the markets involved."},
-    {keys:['confidential','privacy','share my book','manuscript'],answer:"We treat enquiries and non-public project information with care and use information shared with us to respond to the enquiry or provide agreed work, subject to applicable law and any separate confidentiality agreement. Please do not send passwords, payment details or highly sensitive personal information through this chat."}
-  ];
-  function reply(q){
-    const normalized=q.toLowerCase();
-    const match=answers.find(item=>item.keys.some(k=>normalized.includes(k)));
-    if(match)return match.answer;
-    return "I don’t want to guess or give you an inaccurate answer. If you share a little more context, I may be able to point you in the right direction. For a question about your particular book or author goals, please use the contact page and include your book link if available.";
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  // =====================================
+  // AUTHORVEYRA NAVIGATION
+  // =====================================
+
+  const menu = document.getElementById("av-menu");
+  const navigation = document.getElementById("av-nav");
+
+  if (menu && navigation) {
+
+    menu.addEventListener("click", () => {
+
+      const isOpen = navigation.classList.toggle("is-open");
+
+      menu.setAttribute("aria-expanded", String(isOpen));
+      menu.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+      );
+
+    });
+
+    navigation.querySelectorAll("a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        navigation.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
   }
-  function ask(q){const clean=q.trim();if(!clean)return;addMessage(clean,'user');input.value='';window.setTimeout(()=>addMessage(reply(clean),'bot'),180);}
-  form.addEventListener('submit',e=>{e.preventDefault();ask(input.value);});
-  messages.addEventListener('click',e=>{const b=e.target.closest('button[data-question]');if(b)ask(b.dataset.question);});
-})();
+
+
+  // =====================================
+  // COPYRIGHT YEAR
+  // =====================================
+
+  const year = document.getElementById("av-year");
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
+
+  // =====================================
+  // SCROLL REVEAL ANIMATIONS
+  // =====================================
+
+  const revealItems = document.querySelectorAll(".av-reveal");
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (
+    reducedMotion ||
+    !("IntersectionObserver" in window)
+  ) {
+
+    revealItems.forEach(item => {
+      item.classList.add("is-visible");
+    });
+
+  } else {
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    revealItems.forEach(item => observer.observe(item));
+
+  }
+
+
+  // =====================================
+  // HERO VIDEO SOUND
+  // =====================================
+
+  const heroVideo = document.getElementById("av-hero-video");
+  const soundButton = document.getElementById("av-sound-toggle");
+  const soundText = document.getElementById("av-sound-text");
+  const soundSymbol = document.getElementById("av-sound-symbol");
+
+  if (heroVideo && soundButton) {
+
+    soundButton.addEventListener("click", async () => {
+
+      if (heroVideo.muted) {
+
+        heroVideo.muted = false;
+        heroVideo.volume = 0.35;
+
+        try {
+
+          await heroVideo.play();
+
+          soundButton.setAttribute("aria-pressed", "true");
+          soundText.textContent = "Sound on";
+          soundSymbol.textContent = "♫";
+
+        } catch (error) {
+
+          heroVideo.muted = true;
+          soundText.textContent = "Sound unavailable";
+
+        }
+
+      } else {
+
+        heroVideo.muted = true;
+
+        soundButton.setAttribute("aria-pressed", "false");
+        soundText.textContent = "Sound off";
+        soundSymbol.textContent = "♫";
+
+      }
+
+    });
+
+  }
+
+
+  // =====================================
+  // AUTHORVEYRA ASSISTANT
+  // =====================================
+
+  const launcher = document.getElementById("av-assistant-launcher");
+  const panel = document.getElementById("av-chat-panel");
+  const closeButton = document.getElementById("av-chat-close");
+
+  const chatForm = document.getElementById("av-chat-form");
+  const chatInput = document.getElementById("av-chat-input");
+  const chatMessages = document.getElementById("av-chat-messages");
+  const suggestions = document.getElementById("av-chat-suggestions");
+
+  if (!launcher || !panel || !chatForm) return;
+
+
+  // IMPORTANT:
+  // This must point to a secure server endpoint that connects
+  // to an AI provider. Do not put an API key in this file.
+
+  const AI_ENDPOINT = "/api/assistant";
+
+
+  // Open assistant
+
+  function openAssistant() {
+
+    panel.classList.add("is-open");
+    panel.setAttribute("aria-hidden", "false");
+    launcher.setAttribute("aria-expanded", "true");
+
+    setTimeout(() => chatInput?.focus(), 200);
+
+  }
+
+
+  // Close assistant
+
+  function closeAssistant() {
+
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    launcher.setAttribute("aria-expanded", "false");
+
+  }
+
+
+  launcher.addEventListener("click", () => {
+
+    if (panel.classList.contains("is-open")) {
+      closeAssistant();
+    } else {
+      openAssistant();
+    }
+
+  });
+
+
+  closeButton?.addEventListener("click", closeAssistant);
+
+
+  // Add message safely
+
+  function addMessage(text, sender = "bot") {
+
+    const message = document.createElement("div");
+
+    message.className =
+      sender === "user"
+        ? "av-message av-message-user"
+        : "av-message av-message-bot";
+
+    message.textContent = text;
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
+
+  }
+
+
+  // Temporary loading indicator
+
+  function showTyping() {
+
+    const typing = document.createElement("div");
+
+    typing.className = "av-message av-message-bot";
+    typing.textContent = "Thinking...";
+
+    chatMessages.appendChild(typing);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return typing;
+
+  }
+
+
+  // Send a message to the AI backend
+
+  async function sendToAssistant(message) {
+
+    const response = await fetch(AI_ENDPOINT, {
+
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify({
+        message: message,
+        page: "homepage",
+        conversation: "authorveyra"
+      })
+
+    });
+
+    if (!response.ok) {
+      throw new Error("Assistant service unavailable.");
+    }
+
+    const data = await response.json();
+
+    if (!data.reply || typeof data.reply !== "string") {
+      throw new Error("Invalid assistant response.");
+    }
+
+    return data.reply;
+
+  }
+
+
+  // Handle messages
+
+  async function handleMessage(message) {
+
+    const cleanMessage = message.trim();
+
+    if (!cleanMessage) return;
+
+    addMessage(cleanMessage, "user");
+
+    if (suggestions) {
+      suggestions.style.display = "none";
+    }
+
+    const typing = showTyping();
+
+    try {
+
+      const reply = await sendToAssistant(cleanMessage);
+
+      typing.remove();
+
+      addMessage(reply, "bot");
+
+    } catch (error) {
+
+      typing.remove();
+
+      addMessage(
+        "I’m unable to connect to the assistant service right now. " +
+        "You can still speak directly with AuthorVeyra through the contact page.",
+        "bot"
+      );
+
+      const contactLink = document.createElement("a");
+
+      contactLink.href = "contact.html";
+      contactLink.textContent = "Contact AuthorVeyra →";
+      contactLink.className = "av-text-link";
+
+      chatMessages.appendChild(contactLink);
+
+    }
+
+  }
+
+
+  // Form submission
+
+  chatForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (!message) return;
+
+    chatInput.value = "";
+
+    await handleMessage(message);
+
+  });
+
+
+  // Suggested questions
+
+  suggestions?.querySelectorAll("button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const question = button.dataset.question;
+
+      if (question) {
+        handleMessage(question);
+      }
+
+    });
+
+  });
+
+
+  // Close assistant with Escape
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+      closeAssistant();
+    }
+
+  });
+
+});
